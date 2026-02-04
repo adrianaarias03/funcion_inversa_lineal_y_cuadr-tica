@@ -1,0 +1,3073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Función Inversa - Matemática 10°</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #ff6b35 100%);
+            padding: 10px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 10px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        .section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #1e3c72;
+        }
+
+        .section-title {
+            color: #1e3c72;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #ff6b35;
+        }
+
+        .card-title {
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+
+        .interactive-box {
+            background: linear-gradient(135deg, #ffa45c 0%, #ff8c42 100%);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 3px solid #ff6b35;
+        }
+
+        .formula {
+            background: #d6e9f8;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .button {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+        }
+
+        .button:hover {
+            background: #ff5722;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+        }
+
+        .button-primary {
+            background: #2a5298;
+        }
+
+        .button-primary:hover {
+            background: #1e3c72;
+        }
+
+        .step {
+            background: white;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: #ffe0d1;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #d84315;
+        }
+
+        .concept-box {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(30,60,114,0.3);
+        }
+
+        .concept-box h3 {
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+
+        .graph-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        canvas {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .quiz-option {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: #2a5298;
+            background: #d6e9f8;
+        }
+
+        .quiz-option.selected {
+            border-color: #2a5298;
+            background: #2a5298;
+            color: white;
+        }
+
+        .quiz-option.correct {
+            border-color: #00b894;
+            background: #00b894;
+            color: white;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ff6b35;
+            background: #ff6b35;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .example-box {
+            background: #f0f3f7;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 2px dashed #2a5298;
+        }
+
+        .warning-box {
+            background: #ffe0d1;
+            border-left: 5px solid #ff6b35;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .section-title {
+                font-size: 1.2em;
+            }
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2a5298;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #ffe0d1;
+            color: #d84315;
+            border: 2px solid #ff6b35;
+        }
+
+        .slider-container {
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        .slider {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 8px;
+        }
+
+        .toggle-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .toggle-content.active {
+            max-height: 2000px;
+        }
+
+        .note {
+            background: #d6e9f8;
+            border-left: 4px solid #2a5298;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .fraction .numerator {
+            border-bottom: 1px solid currentColor;
+            padding: 0 5px 2px 5px;
+        }
+
+        .fraction .denominator {
+            padding: 2px 5px 0 5px;
+        }
+
+        .sqrt {
+            position: relative;
+            display: inline-block;
+            padding-left: 0;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.05em;
+            vertical-align: middle;
+        }
+
+        .sqrt::before {
+            content: '√';
+            font-size: 2.2em;
+            font-weight: bold;
+            position: relative;
+            top: 8px;
+            margin-right: -2px;
+            line-height: 0;
+        }
+
+        .sqrt-content {
+            display: inline-block;
+            border-top: 2.5px solid currentColor;
+            padding: 3px 8px 2px 6px;
+            margin-left: -2px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            top: -1px;
+        }
+
+        /* Sistema de pestañas */
+        .tabs-container {
+            margin: 20px 0;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            background: #f0f3f7;
+            color: #1e3c72;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px 10px 0 0;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .tab:hover {
+            background: #d6e9f8;
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-bottom: 3px solid #ff6b35;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .tab {
+                font-size: 0.9em;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 Función Inversa</h1>
+            <p>Matemática - Undécimo Año</p>
+            <p style="font-size: 0.9em; margin-top: 5px;">Ministerio de Educación Pública - Costa Rica</p>
+            <p style="font-size: 1em; margin-top: 10px; font-weight: bold;">Profesora: Adriana Arias</p>
+        </div>
+
+        <!-- Sistema de navegación por pestañas -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab active" onclick="openTab('introduccion')">🌟 Introducción</button>
+                <button class="tab" onclick="openTab('teoria')">📖 Teoría</button>
+                <button class="tab" onclick="openTab('ejemplos')">💡 Ejemplos</button>
+                <button class="tab" onclick="openTab('graficas')">📊 Gráficas</button>
+                <button class="tab" onclick="openTab('intervalos')">📏 Intervalos</button>
+                <button class="tab" onclick="openTab('lineal')">📐 Inversa de lineal</button>
+                <button class="tab" onclick="openTab('cuadratica')">📐 Inversa de cuadrática</button>
+                <button class="tab" onclick="openTab('practica')">🎯 Práctica</button>
+                <button class="tab" onclick="openTab('resumen')">📚 Resumen</button>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 0: INTRODUCCIÓN -->
+        <div id="introduccion" class="tab-content active">
+        <!-- SECCIÓN 1: SITUACIÓN PROBLEMA -->
+        <div class="section">
+            <div class="section-title">💡 ¿Por qué necesitamos funciones inversas?</div>
+            
+            <div class="card">
+                <div class="card-title">🏭 Problema: Diseño de envases cilíndricos</div>
+                <p style="margin-bottom: 15px;">Una empresa de alimentos necesita producir latas cilíndricas con las siguientes especificaciones:</p>
+                
+                <div class="interactive-box">
+                    <p><strong>📏 Datos conocidos:</strong></p>
+                    <p>• Volumen necesario: V = 500 cm³</p>
+                    <p>• Altura de la lata: h = 10 cm</p>
+                    <p style="margin-top: 12px; color: #d63031;"><strong>❗ Pregunta: ¿Cuál debe ser el radio r para lograr ese volumen?</strong></p>
+                </div>
+
+                <p style="margin-top: 15px;"><strong>🔍 Reflexiona:</strong> Si conocemos la fórmula del volumen del cilindro:</p>
+                <div class="formula">V(r) = π · r² · h</div>
+                <p>Esta fórmula nos permite calcular el volumen <strong>si conocemos el radio</strong>. Pero aquí necesitamos lo contrario: <span class="highlight">conocemos el volumen y buscamos el radio</span>.</p>
+                
+                <p style="margin-top: 12px; font-weight: bold; color: #1e3c72;">¡Necesitamos invertir la función!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🌡️ Problema: Conversión de temperaturas</div>
+                <p style="margin-bottom: 15px;">La relación entre grados Celsius (C) y Fahrenheit (F) está dada por:</p>
+                
+                <div class="formula">F(C) = <span class="fraction"><span class="numerator">9</span><span class="denominator">5</span></span> · C + 32</div>
+
+                <div class="interactive-box">
+                    <p><strong>Situación 1:</strong> Si en San José hace 25°C, ¿cuántos grados Fahrenheit son?</p>
+                    <p style="margin-top: 8px;">✅ Esto lo podemos calcular directamente: F(25) = <span class="fraction"><span class="numerator">9</span><span class="denominator">5</span></span>·25 + 32 = 77°F</p>
+                    
+                    <p style="margin-top: 15px;"><strong>Situación 2:</strong> Un turista dice que hace 86°F. ¿Cuántos grados Celsius son?</p>
+                    <p style="margin-top: 8px; color: #d63031;">❗ Ahora conocemos F y necesitamos encontrar C.</p>
+                </div>
+
+                <p style="margin-top: 15px; font-weight: bold; color: #1e3c72;">De nuevo, ¡necesitamos la función inversa!</p>
+                
+
+            </div>
+        </div>
+
+        </div>
+        <!-- FIN PESTAÑA INTRODUCCIÓN -->
+
+        <!-- PESTAÑA 1: TEORÍA -->
+        <div id="teoria" class="tab-content">
+
+        <!-- SECCIÓN 2: CONCEPTO INTUITIVO -->
+        <div class="section">
+            <div class="section-title">💡 ¿Qué significa invertir una función?</div>
+            
+            <div class="concept-box">
+                <h3>Idea intuitiva</h3>
+                <p>Una función f transforma elementos de partida (x) en elementos de llegada (y).</p>
+                <p style="margin-top: 10px;">La <strong>función inversa f⁻¹</strong> hace el proceso contrario: toma los elementos de llegada y regresa a los elementos de partida.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📐 Definición formal de función inversa</div>
+                <p style="margin-top: 10px;">Sea f: A → B una función.</p>
+                
+                <div class="warning-box" style="margin-top: 15px;">
+                    <p><strong>Condición de existencia:</strong></p>
+                    <p style="margin-top: 8px;">La función f es <strong>invertible</strong> si y solo si es <strong>biyectiva</strong> (inyectiva y sobreyectiva).</p>
+                </div>
+                
+                <p style="margin-top: 15px;">En ese caso, existe una función</p>
+                <div class="formula" style="margin-top: 10px;">f⁻¹: B → A</div>
+                
+                <p style="margin-top: 15px;">llamada <strong>función inversa de f</strong>, tal que se cumplen simultáneamente:</p>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 15px 0; border: 2px solid #2a5298;">
+                    <div class="formula" style="background: transparent; margin: 10px 0;">
+                        f(f⁻¹(y)) = y para todo y ∈ B
+                    </div>
+                    <div class="formula" style="background: transparent; margin: 10px 0;">
+                        f⁻¹(f(x)) = x para todo x ∈ A
+                    </div>
+                </div>
+                
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>💡 Interpretación:</strong></p>
+                    <p style="margin-top: 8px;">• La primera ecuación dice: aplicar f y luego f⁻¹ regresa al valor original</p>
+                    <p>• La segunda ecuación dice: aplicar f⁻¹ y luego f regresa al valor original</p>
+                    <p style="margin-top: 10px;">Es decir, <strong>f y f⁻¹ se cancelan mutuamente</strong>.</p>
+                </div>
+
+                <div class="note" style="margin-top: 15px;">
+                    <p><strong>📌 Nota importante:</strong> Para funciones de ℝ en ℝ, ser inyectiva (uno a uno) es suficiente para garantizar que la función tenga inversa en su ámbito.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>🔢 Ejemplo sencillo:</strong></p>
+                <p style="margin-top: 10px;">Considera la función: <span class="highlight">f(x) = 2x</span></p>
+                <p style="margin-top: 8px;"><strong>Dominio de f:</strong> [0, 5] (elementos de partida)</p>
+                <p><strong>Ámbito de f:</strong> [0, 10] (elementos de llegada)</p>
+                
+                <div style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                    <p>• Si x = 3 (elemento de partida), entonces f(3) = 6 (elemento de llegada)</p>
+                    <p style="margin-top: 8px;">• La función inversa pregunta: "Si el elemento de llegada es 6, ¿cuál era el elemento de partida?"</p>
+                    <p style="margin-top: 8px;">• Respuesta: x = 3</p>
+                </div>
+                
+                <p style="margin-top: 12px; font-weight: bold; color: #1e3c72;">La función inversa sería: f⁻¹(x) = <span class="fraction"><span class="numerator">x</span><span class="denominator">2</span></span></p>
+                
+                <p style="margin-top: 8px;"><strong>Dominio de f⁻¹:</strong> [0, 10] (igual al ámbito de f) ✓</p>
+                <p><strong>Ámbito de f⁻¹:</strong> [0, 5] (igual al dominio de f) ✓</p>
+                
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>Observa el intercambio:</strong></p>
+                    <p style="margin-top: 8px;">Los elementos de partida de f [0, 5] se convierten en elementos de llegada de f⁻¹</p>
+                    <p>Los elementos de llegada de f [0, 10] se convierten en elementos de partida de f⁻¹</p>
+                </div>
+            </div>
+
+            <div class="interactive-box">
+                <p><strong>🔄 Intercambio de roles:</strong></p>
+                <p style="margin-top: 10px;">En la función original: x es el elemento de partida, y es el elemento de llegada</p>
+                <p>En la función inversa: y es el elemento de partida, x es el elemento de llegada</p>
+                <p style="margin-top: 12px; font-style: italic;">Por eso decimos que "intercambiamos x y y" al buscar la inversa.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: CONDICIÓN UNO A UNO -->
+        <div class="section">
+            <div class="section-title">⚠️ Condiciones para que exista la función inversa</div>
+            
+            <div class="warning-box">
+                <p><strong>🎯 Condición fundamental:</strong></p>
+                <p style="margin-top: 10px;">Una función tiene inversa <strong>si y solo si</strong> es <span class="highlight">uno a uno</span> (inyectiva).</p>
+            </div>
+
+            <div class="concept-box">
+                <h3>¿Qué es una función uno a uno?</h3>
+                <p style="margin-top: 10px;">Una función es <strong>uno a uno</strong> cuando cada elemento de llegada (y) proviene de un único elemento de partida (x).</p>
+                <p style="margin-top: 12px;">En otras palabras: <span class="highlight">diferentes elementos de partida producen diferentes elementos de llegada</span>.</p>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>⚠️ Funciones simétricas:</strong></p>
+                <p style="margin-top: 10px;">Las funciones <strong>simétricas</strong> respecto al eje y, como la función cuadrática f(x) = x² y la función de valor absoluto f(x) = |x|, <strong>NO son uno a uno</strong> en todos los números reales.</p>
+                
+                <p style="margin-top: 12px;"><strong>¿Por qué?</strong></p>
+                <p style="margin-top: 8px;">Porque para estas funciones, dos elementos de partida diferentes producen el mismo elemento de llegada:</p>
+                <p style="margin-top: 8px;">• En f(x) = x²: f(3) = 9 y f(-3) = 9</p>
+                <p>• En f(x) = |x|: f(4) = 4 y f(-4) = 4</p>
+                
+                <p style="margin-top: 12px;"><strong>Solución:</strong></p>
+                <p style="margin-top: 8px;">Para que estas funciones tengan inversa, es necesario <span class="highlight">restringir su dominio</span> a un intervalo donde sí sean uno a uno.</p>
+                
+                <p style="margin-top: 8px;">Ejemplo: f(x) = x² con dominio [0, +∞[ sí tiene inversa porque elimina los valores negativos que causaban la repetición.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">✅ Ejemplo de función UNO A UNO (SÍ tiene inversa)</div>
+                <p>f(x) = 2x + 3</p>
+                <p style="margin-top: 10px;">• Si x = 1, entonces f(1) = 5</p>
+                <p>• Si x = 2, entonces f(2) = 7</p>
+                <p>• Si x = 3, entonces f(3) = 9</p>
+                <p style="margin-top: 12px; color: #00b894; font-weight: bold;">✓ Cada elemento de llegada proviene de un único elemento de partida. ¡Tiene inversa!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">❌ Ejemplo de función NO uno a uno (NO tiene inversa)</div>
+                <p>f(x) = x²</p>
+                <p style="margin-top: 10px;">• Si x = 2, entonces f(2) = 4</p>
+                <p>• Si x = -2, entonces f(-2) = 4</p>
+                <p style="margin-top: 12px; color: #d63031; font-weight: bold;">✗ El mismo elemento de llegada (4) proviene de dos elementos de partida diferentes (2 y -2). ¡NO tiene inversa en todos los reales!</p>
+            </div>
+
+            <div class="success-box">
+                <p><strong>🔍 Prueba de la recta horizontal:</strong></p>
+                <p style="margin-top: 10px;">Si al trazar rectas horizontales sobre la gráfica de una función, cada recta corta a la gráfica <strong>en un solo punto</strong>, entonces la función es uno a uno.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3.5: DOMINIO Y ÁMBITO DE LA FUNCIÓN INVERSA -->
+        <div class="section">
+            <div class="section-title">🔄 Dominio y Ámbito de la Función Inversa</div>
+            
+            <div class="note">
+                <p><strong>📌 Notación de intervalos:</strong></p>
+                <p style="margin-top: 8px;">En este material usamos corchetes [ ] para todos los intervalos:</p>
+                <p style="margin-top: 8px;">• <strong>[a, b]</strong> significa: desde a hasta b, incluyendo ambos extremos</p>
+                <p>• <strong>]a, b]</strong> significa: desde a hasta b, excluyendo a pero incluyendo b</p>
+                <p>• <strong>[a, b[</strong> significa: desde a hasta b, incluyendo a pero excluyendo b</p>
+                <p>• <strong>]a, b[</strong> significa: desde a hasta b, excluyendo ambos extremos</p>
+                <p style="margin-top: 8px; font-style: italic;">Ejemplo: ]2, 4] representa el intervalo de 2 a 4, sin incluir el 2 pero sí el 4</p>
+            </div>
+            
+            <div class="concept-box">
+                <h3>🔑 Propiedad fundamental</h3>
+                <p style="margin-top: 10px;">El dominio y el ámbito se <strong>intercambian</strong> entre una función y su inversa:</p>
+                <p style="margin-top: 12px;">• El <strong>dominio de f⁻¹</strong> es igual al <strong>ámbito de f</strong></p>
+                <p>• El <strong>ámbito de f⁻¹</strong> es igual al <strong>dominio de f</strong></p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">¿Por qué ocurre este intercambio?</div>
+                <p>Recordemos que al encontrar la función inversa:</p>
+                <p style="margin-top: 10px;">• Intercambiamos los elementos de partida (x) con los elementos de llegada (y)</p>
+                <p style="margin-top: 8px;">• Los valores que antes eran elementos de llegada (ámbito de f) ahora son elementos de partida (dominio de f⁻¹)</p>
+                <p style="margin-top: 8px;">• Los valores que antes eran elementos de partida (dominio de f) ahora son elementos de llegada (ámbito de f⁻¹)</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📊 Visualización del intercambio</div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                    <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 15px; align-items: center;">
+                        <div style="background: #d6e9f8; padding: 15px; border-radius: 8px; text-align: center;">
+                            <p style="font-weight: bold; color: #1e3c72; margin-bottom: 10px;">Función f</p>
+                            <p style="font-size: 0.9em;">Dominio: A</p>
+                            <p style="font-size: 0.9em; font-style: italic;">(elementos de partida)</p>
+                            <p style="font-size: 0.9em; margin-top: 8px;">Ámbito: B</p>
+                            <p style="font-size: 0.9em; font-style: italic;">(elementos de llegada)</p>
+                        </div>
+                        <div style="font-size: 2em; color: #ff6b35;">⇄</div>
+                        <div style="background: #ffe0d1; padding: 15px; border-radius: 8px; text-align: center;">
+                            <p style="font-weight: bold; color: #ff6b35; margin-bottom: 10px;">Función f⁻¹</p>
+                            <p style="font-size: 0.9em;">Dominio: B</p>
+                            <p style="font-size: 0.9em; font-style: italic;">(elementos de partida)</p>
+                            <p style="font-size: 0.9em; margin-top: 8px;">Ámbito: A</p>
+                            <p style="font-size: 0.9em; font-style: italic;">(elementos de llegada)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>⚠️ Importante:</strong></p>
+                <p style="margin-top: 10px;">Para determinar el dominio y ámbito de una función inversa, primero debemos conocer el dominio y ámbito de la función original.</p>
+            </div>
+
+            <div class="success-box">
+                <p><strong>💡 Regla práctica:</strong></p>
+                <p style="margin-top: 10px;">Si f: A → B (f va de A a B)</p>
+                <p>Entonces f⁻¹: B → A (f⁻¹ va de B a A)</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3.6: IMAGEN, PREIMAGEN, DOMINIO Y ÁMBITO -->
+        <div class="section">
+            <div class="section-title">🔢 Imagen, Preimagen, Dominio y Ámbito en la Función Inversa</div>
+            
+            <div class="card">
+                <div class="card-title">📍 Imagen de una función inversa</div>
+                <p style="margin-top: 10px;"><strong>Definición:</strong> La <strong>imagen</strong> de un elemento x bajo la función f⁻¹ es el valor f⁻¹(x).</p>
+                
+                <div class="example-box" style="margin-top: 15px;">
+                    <p><strong>Ejemplo:</strong> Si f(x) = 3x + 6, entonces f⁻¹(x) = <span class="fraction"><span class="numerator">x - 6</span><span class="denominator">3</span></span></p>
+                    <p style="margin-top: 10px;">Calcular la imagen de 12 bajo f⁻¹:</p>
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <span>Sustituir x = 12 en f⁻¹(x)</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <span>f⁻¹(12) = <span class="fraction"><span class="numerator">12 - 6</span><span class="denominator">3</span></span> = <span class="fraction"><span class="numerator">6</span><span class="denominator">3</span></span> = 2</span>
+                    </div>
+                    <p style="margin-top: 10px; font-weight: bold; color: #1e3c72;">La imagen de 12 bajo f⁻¹ es 2</p>
+                </div>
+
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>💡 Verificación:</strong> Si f⁻¹(12) = 2, entonces f(2) debe ser 12</p>
+                    <p style="margin-top: 8px;">Comprobamos: f(2) = 3(2) + 6 = 12 ✓</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔍 Preimagen de una función inversa</div>
+                <p style="margin-top: 10px;"><strong>Definición:</strong> La <strong>preimagen</strong> de un elemento y bajo f⁻¹ es el valor x tal que f⁻¹(x) = y.</p>
+                <p style="margin-top: 8px;">En otras palabras, buscamos el elemento de partida que produce y como elemento de llegada.</p>
+                
+                <div class="example-box" style="margin-top: 15px;">
+                    <p><strong>Ejemplo:</strong> Dada f⁻¹(x) = <span class="fraction"><span class="numerator">x - 6</span><span class="denominator">3</span></span>, encontrar la preimagen de 5</p>
+                    <p style="margin-top: 10px;">Buscamos x tal que f⁻¹(x) = 5:</p>
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <span>Planteamos la ecuación: <span class="fraction"><span class="numerator">x - 6</span><span class="denominator">3</span></span> = 5</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <span>Multiplicamos por 3: x - 6 = 15</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <span>Despejamos: x = 21</span>
+                    </div>
+                    <p style="margin-top: 10px; font-weight: bold; color: #1e3c72;">La preimagen de 5 bajo f⁻¹ es 21</p>
+                </div>
+
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>💡 Verificación:</strong> f⁻¹(21) = (21-6)/3 = 15/3 = 5 ✓</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📊 Dominio de una función inversa</div>
+                <p style="margin-top: 10px;"><strong>Concepto:</strong> El dominio de f⁻¹ es el conjunto de todos los elementos de partida posibles para f⁻¹.</p>
+                
+                <div class="warning-box" style="margin-top: 15px;">
+                    <p><strong>⚠️ Regla fundamental:</strong></p>
+                    <p style="margin-top: 8px;">Dominio de f⁻¹ = Ámbito de f</p>
+                </div>
+                
+                <div class="example-box" style="margin-top: 15px;">
+                    <p><strong>Ejemplo:</strong> Si f(x) = 2x - 4 con dominio [0, 5]</p>
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <span>Calculamos el ámbito de f:</span>
+                    </div>
+                    <p style="margin-left: 45px; margin-top: 5px;">• Cuando x = 0: f(0) = -4</p>
+                    <p style="margin-left: 45px;">• Cuando x = 5: f(5) = 6</p>
+                    <p style="margin-left: 45px; font-weight: bold;">Ámbito de f: [-4, 6]</p>
+                    <div class="step" style="margin-top: 10px;">
+                        <span class="step-number">2</span>
+                        <span>Por lo tanto: Dominio de f⁻¹ = [-4, 6]</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📈 Ámbito de una función inversa</div>
+                <p style="margin-top: 10px;"><strong>Concepto:</strong> El ámbito de f⁻¹ es el conjunto de todos los elementos de llegada posibles para f⁻¹.</p>
+                
+                <div class="warning-box" style="margin-top: 15px;">
+                    <p><strong>⚠️ Regla fundamental:</strong></p>
+                    <p style="margin-top: 8px;">Ámbito de f⁻¹ = Dominio de f</p>
+                </div>
+                
+                <div class="example-box" style="margin-top: 15px;">
+                    <p><strong>Ejemplo:</strong> Continuando con f(x) = 2x - 4 con dominio [0, 5]</p>
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <span>El dominio de f es [0, 5]</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <span>Por lo tanto: Ámbito de f⁻¹ = [0, 5]</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>📋 Resumen del intercambio</h3>
+                <div style="margin-top: 15px; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                    <p><strong>Para la función f:</strong></p>
+                    <p style="margin-top: 8px;">• Dominio de f = Conjunto de elementos de partida de f</p>
+                    <p>• Ámbito de f = Conjunto de elementos de llegada de f</p>
+                    
+                    <p style="margin-top: 15px;"><strong>Para la función inversa f⁻¹:</strong></p>
+                    <p style="margin-top: 8px;">• Dominio de f⁻¹ = Ámbito de f (intercambio ⇄)</p>
+                    <p>• Ámbito de f⁻¹ = Dominio de f (intercambio ⇄)</p>
+                </div>
+            </div>
+        </div>
+
+        </div>
+        <!-- FIN PESTAÑA TEORÍA -->
+
+        <!-- PESTAÑA 2: EJEMPLOS -->
+        <div id="ejemplos" class="tab-content">
+
+        <!-- SECCIÓN 4: EJEMPLO INTERACTIVO CILINDRO -->
+        <div class="section">
+            <div class="section-title">🏭 Ejemplo interactivo: El cilindro</div>
+            
+            <div class="card">
+                <div class="card-title">Paso 1: La función original</div>
+                <p>Recordemos la fórmula del volumen de un cilindro:</p>
+                <div class="formula">V(r) = π · r² · h</div>
+                <p style="margin-top: 10px;">Aquí, <strong>r</strong> es el elemento de partida y <strong>V</strong> es el elemento de llegada.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Paso 2: Encontrar la función inversa r(V)</div>
+                <p>Queremos expresar r en función de V. Vamos a despejar r:</p>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span>Partimos de: V = π · r² · h</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span>Dividimos ambos lados entre πh: <span class="fraction"><span class="numerator">V</span><span class="denominator">πh</span></span> = r²</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Aplicamos raíz cuadrada: r = <span class="sqrt"><span class="sqrt-content"><span class="fraction"><span class="numerator">V</span><span class="denominator">πh</span></span></span></span></span>
+                </div>
+
+                <div class="formula" style="margin-top: 15px;">r(V) = <span class="sqrt"><span class="sqrt-content"><span class="fraction"><span class="numerator">V</span><span class="denominator">πh</span></span></span></span></div>
+                <p style="margin-top: 10px; text-align: center; font-weight: bold; color: #1e3c72;">Esta es la función inversa</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Paso 3: Dominio y restricciones</div>
+                <p>Para que la función inversa tenga sentido:</p>
+                <p style="margin-top: 10px;">• El radio debe ser positivo: r > 0</p>
+                <p>• El volumen debe ser positivo: V > 0</p>
+                <p>• La altura debe ser positiva: h > 0</p>
+                
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>💡 Aplicación:</strong> Para V = 500 cm³ y h = 10 cm:</p>
+                    <p style="margin-top: 8px;">r = √(500/(π·10)) = √(500/31.416) ≈ √15.92 ≈ 3.99 cm</p>
+                </div>
+            </div>
+
+            <div class="interactive-box">
+                <p><strong>🎮 Calculadora interactiva del cilindro</strong></p>
+                <div class="input-group">
+                    <label>Volumen deseado (cm³):</label>
+                    <input type="number" id="cilindroV" value="500" min="1">
+                </div>
+                <div class="input-group">
+                    <label>Altura del cilindro (cm):</label>
+                    <input type="number" id="cilindroH" value="10" min="0.1" step="0.1">
+                </div>
+                <button class="button button-primary" onclick="calcularRadio()">Calcular radio necesario</button>
+                <div id="resultadoRadio" class="hidden"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: EJEMPLO INTERACTIVO TEMPERATURA -->
+        <div class="section">
+            <div class="section-title">🌡️ Ejemplo interactivo: Temperatura</div>
+            
+            <div class="card">
+                <div class="card-title">Paso 1: La función Fahrenheit</div>
+                <p>La función que convierte Celsius a Fahrenheit es:</p>
+                <div class="formula">F(C) = <span class="fraction"><span class="numerator">9</span><span class="denominator">5</span></span> · C + 32</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Paso 2: Encontrar la función inversa C(F)</div>
+                <p><strong>Método algebraico:</strong> Intercambiar variables y despejar</p>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span>Escribimos: F = <span class="fraction"><span class="numerator">9</span><span class="denominator">5</span></span> · C + 32</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span>Restamos 32 a ambos lados: F - 32 = <span class="fraction"><span class="numerator">9</span><span class="denominator">5</span></span> · C</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Multiplicamos por <span class="fraction"><span class="numerator">5</span><span class="denominator">9</span></span>: C = <span class="fraction"><span class="numerator">5</span><span class="denominator">9</span></span> · (F - 32)</span>
+                </div>
+
+                <div class="formula" style="margin-top: 15px;">C(F) = <span class="fraction"><span class="numerator">5</span><span class="denominator">9</span></span> · (F - 32)</div>
+                <p style="margin-top: 10px; text-align: center; font-weight: bold; color: #1e3c72;">Esta es la función inversa</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Paso 3: Interpretación del cambio de variables</div>
+                <p>Al invertir la función:</p>
+                <p style="margin-top: 10px;">• En F(C): C es el elemento de partida (dato conocido), F es el elemento de llegada (lo que buscamos)</p>
+                <p>• En C(F): F es el elemento de partida (dato conocido), C es el elemento de llegada (lo que buscamos)</p>
+
+            </div>
+
+            <div class="interactive-box">
+                <p><strong>🎮 Calculadora de conversión</strong></p>
+                <div class="input-group">
+                    <label>Temperatura en Fahrenheit (°F):</label>
+                    <input type="number" id="tempF" value="86" step="0.1">
+                </div>
+                <button class="button button-primary" onclick="convertirACelsius()">Convertir a Celsius</button>
+                <div id="resultadoTemp" class="hidden"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5.5: EJEMPLOS DE DOMINIO Y ÁMBITO -->
+        <div class="section">
+            <div class="section-title">📐 Ejemplos: Dominio y Ámbito de la Inversa</div>
+            
+            <div class="example-box">
+                <p><strong>📝 Ejemplo 1: Función lineal</strong></p>
+                <p style="margin-top: 10px;">Dada f(x) = 3x + 6</p>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span>Dominio de f: ℝ (todos los reales)</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span>Ámbito de f: ℝ (puede tomar cualquier valor real)</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Función inversa: f⁻¹(x) = <span class="fraction"><span class="numerator">x - 6</span><span class="denominator">3</span></span></span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span>Dominio de f⁻¹: ℝ (igual al ámbito de f) ✓</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span>Ámbito de f⁻¹: ℝ (igual al dominio de f) ✓</span>
+                </div>
+
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>Conclusión:</strong> En las funciones lineales f(x) = mx + b, tanto el dominio como el ámbito son ℝ, y lo mismo ocurre con su inversa.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>📝 Ejemplo 2: Función con dominio restringido</strong></p>
+                <p style="margin-top: 10px;">Dada f(x) = x² con dominio restringido: [0, +∞[</p>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span>Dominio de f: [0, +∞[ <span style="font-style: italic;">(solo valores no negativos)</span></span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span>Ámbito de f: [0, +∞[ <span style="font-style: italic;">(x² siempre es no negativo)</span></span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Función inversa: f⁻¹(x) = <span class="sqrt"><span class="sqrt-content">x</span></span></span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span>Dominio de f⁻¹: [0, +∞[ (igual al ámbito de f) ✓</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span>Ámbito de f⁻¹: [0, +∞[ (igual al dominio de f) ✓</span>
+                </div>
+
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>Observa:</strong> La raíz cuadrada solo está definida para valores no negativos (dominio [0, +∞[), y solo produce valores no negativos (ámbito [0, +∞[).</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📝 Ejemplo 3: Análisis completo</div>
+                <p>Dada f(x) = 2x - 4 con dominio [0, 5]</p>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Paso 1:</strong> Determinar el ámbito de f</p>
+                    <p style="margin-top: 8px;">• Cuando x = 0: f(0) = 2(0) - 4 = -4</p>
+                    <p>• Cuando x = 5: f(5) = 2(5) - 4 = 6</p>
+                    <p style="margin-top: 8px; font-weight: bold; color: #1e3c72;">Ámbito de f: [-4, 6]</p>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Paso 2:</strong> Encontrar la inversa</p>
+                    <p style="margin-top: 8px;">y = 2x - 4 → x = 2y - 4 → x + 4 = 2y → y = <span class="fraction"><span class="numerator">x + 4</span><span class="denominator">2</span></span></p>
+                    <p style="margin-top: 8px; font-weight: bold; color: #ff6b35;">f⁻¹(x) = <span class="fraction"><span class="numerator">x + 4</span><span class="denominator">2</span></span></p>
+                </div>
+
+                <div style="background: #d6e9f8; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Paso 3:</strong> Intercambiar dominio y ámbito</p>
+                    <p style="margin-top: 8px;">• Dominio de f⁻¹: [-4, 6] (= ámbito de f) ✓</p>
+                    <p>• Ámbito de f⁻¹: [0, 5] (= dominio de f) ✓</p>
+                </div>
+
+                <div class="warning-box">
+                    <p><strong>💡 Verificación:</strong></p>
+                    <p style="margin-top: 8px;">• Cuando x = -4: f⁻¹(-4) = (-4+4)/2 = 0 ✓</p>
+                    <p>• Cuando x = 6: f⁻¹(6) = (6+4)/2 = 5 ✓</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5.6: EJEMPLO DE FUNCIÓN CUADRÁTICA -->
+        <div class="section">
+            <div class="section-title">📐 Ejemplo: Función inversa de f(x) = x² - 6x + 5</div>
+            
+            <div class="warning-box">
+                <p><strong>⚠️ Recordatorio:</strong> Las funciones cuadráticas necesitan restricción de dominio.</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Paso 1: Encontrar el eje de simetría</strong></p>
+                <p style="margin-top: 10px;">Para f(x) = x² - 6x + 5, tenemos: a = 1, b = -6, c = 5</p>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p>h = <span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span> = <span class="fraction"><span class="numerator">-(-6)</span><span class="denominator">2(1)</span></span> = <span class="fraction"><span class="numerator">6</span><span class="denominator">2</span></span> = 3</p>
+                </div>
+                <p style="font-weight: bold; color: #1e3c72;">El eje de simetría es x = 3</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Paso 2: Calcular k (valor en el vértice)</strong></p>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p>k = f(3) = (3)² - 6(3) + 5</p>
+                    <p style="margin-top: 5px;">k = 9 - 18 + 5</p>
+                    <p style="margin-top: 5px;">k = -4</p>
+                </div>
+                <p style="font-weight: bold; color: #1e3c72;">El vértice está en (3, -4)</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Paso 3: Expresar en forma canónica</strong></p>
+                <div class="formula" style="margin-top: 15px;">f(x) = (x - 3)² - 4</div>
+                <div class="note" style="margin-top: 15px;">
+                    <p><strong>Verificación:</strong></p>
+                    <p style="margin-top: 8px;">(x - 3)² - 4 = x² - 6x + 9 - 4 = x² - 6x + 5 ✓</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Paso 4: Elegir el dominio inyectivo máximo</strong></p>
+                <p style="margin-top: 10px;">Como a = 1 > 0, la parábola abre hacia arriba. Podemos elegir:</p>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Opción 1:</strong> Rama derecha → Dominio: [3, +∞[</p>
+                    <p style="margin-top: 8px;"><strong>Opción 2:</strong> Rama izquierda → Dominio: ]-∞, 3]</p>
+                </div>
+                <p style="font-weight: bold; color: #ff6b35;">Usaremos la rama derecha: Dominio = [3, +∞[</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Paso 5: Encontrar la función inversa</strong></p>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p>y = (x - 3)² - 4</p>
+                    <p style="margin-top: 8px;">Intercambiar x e y:</p>
+                    <p style="margin-top: 5px;">x = (y - 3)² - 4</p>
+                    <p style="margin-top: 8px;">Despejar y:</p>
+                    <p style="margin-top: 5px;">x + 4 = (y - 3)²</p>
+                    <p style="margin-top: 5px;"><span class="sqrt"><span class="sqrt-content">x + 4</span></span> = |y - 3|</p>
+                    <p style="margin-top: 8px;">Como x ≥ 3, entonces y ≥ 3, por lo que y - 3 ≥ 0:</p>
+                    <p style="margin-top: 5px;"><span class="sqrt"><span class="sqrt-content">x + 4</span></span> = y - 3</p>
+                    <p style="margin-top: 5px;">y = 3 + <span class="sqrt"><span class="sqrt-content">x + 4</span></span></p>
+                </div>
+                <div class="formula" style="margin-top: 15px;">f⁻¹(x) = 3 + <span class="sqrt"><span class="sqrt-content">x + 4</span></span></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📊 Dominio y Ámbito</div>
+                <div style="background: #d6e9f8; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Para f(x) = (x - 3)² - 4 con dominio [3, +∞[:</strong></p>
+                    <p style="margin-top: 10px;">• Dominio de f: [3, +∞[</p>
+                    <p>• Cuando x = 3: f(3) = -4</p>
+                    <p>• Cuando x → +∞: f(x) → +∞</p>
+                    <p style="margin-top: 8px; font-weight: bold;">• Ámbito de f: [-4, +∞[</p>
+                </div>
+                
+                <div style="background: #ffe0d1; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Para f⁻¹(x) = 3 + <span class="sqrt"><span class="sqrt-content">x + 4</span></span>:</strong></p>
+                    <p style="margin-top: 10px;">• Dominio de f⁻¹: [-4, +∞[ (= ámbito de f) ✓</p>
+                    <p>• Ámbito de f⁻¹: [3, +∞[ (= dominio de f) ✓</p>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <p><strong>✓ Verificación completa:</strong></p>
+                <p style="margin-top: 10px;">f(f⁻¹(x)) = f(3 + <span class="sqrt"><span class="sqrt-content">x + 4</span></span>)</p>
+                <p style="margin-top: 5px;">= (3 + <span class="sqrt"><span class="sqrt-content">x + 4</span></span> - 3)² - 4</p>
+                <p style="margin-top: 5px;">= (<span class="sqrt"><span class="sqrt-content">x + 4</span></span>)² - 4</p>
+                <p style="margin-top: 5px;">= (x + 4) - 4</p>
+                <p style="margin-top: 5px;">= x ✓</p>
+            </div>
+
+            <div class="note">
+                <p><strong>📌 ¿Y si hubiéramos elegido la rama izquierda?</strong></p>
+                <p style="margin-top: 10px;">Si usáramos dominio ]-∞, 3], entonces:</p>
+                <p style="margin-top: 8px;">• Como x ≤ 3, tendríamos y - 3 ≤ 0</p>
+                <p>• Por lo tanto: f⁻¹(x) = 3 - <span class="sqrt"><span class="sqrt-content">x + 4</span></span></p>
+                <p style="margin-top: 10px; font-style: italic;">El signo de la raíz cambia según el dominio elegido.</p>
+            </div>
+        </div>
+
+        </div>
+        <!-- FIN PESTAÑA EJEMPLOS -->
+
+        <!-- PESTAÑA 3: GRÁFICAS -->
+        <div id="graficas" class="tab-content">
+
+        <!-- SECCIÓN 6: PROPIEDAD DE SIMETRÍA -->
+        <div class="section">
+            <div class="section-title">📊 Propiedad de simetría gráfica</div>
+            
+            <div class="concept-box">
+                <h3>🔑 Propiedad fundamental</h3>
+                <p style="margin-top: 10px;">La gráfica de una función f y la gráfica de su inversa f⁻¹ son <strong>simétricas respecto a la recta y = x</strong>.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">¿Por qué ocurre esta simetría?</div>
+                <p>Cuando intercambiamos x y y al encontrar la inversa, estamos intercambiando las coordenadas de cada punto:</p>
+                <p style="margin-top: 10px;">• Si el punto (a, b) está en la gráfica de f, significa que a es el elemento de partida y b es el elemento de llegada</p>
+                <p>• Entonces el punto (b, a) está en la gráfica de f⁻¹, donde ahora b es el elemento de partida y a es el elemento de llegada</p>
+                <p style="margin-top: 12px;">La recta y = x es el "espejo" que refleja estos puntos.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 6.1: VISUALIZACIÓN FUNCIÓN LINEAL -->
+        <div class="section">
+            <div class="section-title">📊 Visualización: Función lineal y su inversa</div>
+            
+            <div class="card">
+                <div class="card-title">Función f(x) = 2x + 1</div>
+                <p style="margin-top: 10px;">Observa cómo la función lineal y su inversa son simétricas respecto a y = x</p>
+                
+                <canvas id="graphCanvas" width="600" height="600" style="border: 2px solid #2a5298; border-radius: 10px; max-width: 100%; background: white; display: block; margin: 15px auto;"></canvas>
+                
+                <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 20px; height: 3px; background: #1e3c72;"></div>
+                        <span style="font-size: 0.9em;">f(x) = 2x + 1</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 20px; height: 3px; background: #ff6b35;"></div>
+                        <span style="font-size: 0.9em;">f⁻¹(x) = (x-1)/2</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 20px; height: 3px; background: #00b894; border-top: 3px dashed #00b894;"></div>
+                        <span style="font-size: 0.9em;">y = x</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px; background: #d6e9f8; padding: 15px; border-radius: 10px;">
+                    <p><strong>Datos importantes:</strong></p>
+                    <p style="margin-top: 8px;">• Dominio de f: ℝ (todos los reales)</p>
+                    <p>• Ámbito de f: ℝ</p>
+                    <p style="margin-top: 8px; color: #ff6b35; font-weight: bold;">• f⁻¹(x) = (x - 1)/2</p>
+                    <p>• Dominio de f⁻¹: ℝ</p>
+                    <p>• Ámbito de f⁻¹: ℝ</p>
+                </div>
+
+                <button class="button button-primary" onclick="animateReflection()" style="margin-top: 15px;">▶ Animar reflexión</button>
+                <button class="button button-secondary" onclick="resetGraph()">Reiniciar</button>
+                <div id="animationStatus" style="margin-top: 10px; min-height: 30px; font-weight: bold; color: #1e3c72;"></div>
+            </div>
+
+            <div class="success-box">
+                <p><strong>👀 Observa:</strong></p>
+                <p style="margin-top: 8px;">• Las dos funciones se cruzan en la recta y = x</p>
+                <p>• Si doblas la gráfica por la recta y = x, ambas funciones coinciden</p>
+                <p>• Cada punto de f tiene su punto simétrico en f⁻¹</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 6.5: VISUALIZACIÓN FUNCIÓN CUADRÁTICA -->
+        <div class="section">
+            <div class="section-title">📊 Visualización: Función cuadrática y su inversa</div>
+            
+            <div class="card">
+                <div class="card-title">Función f(x) = (x - 2)² - 1 con dominio [2, +∞[</div>
+                <p style="margin-top: 10px;">Observa cómo la función cuadrática (restringida) y su inversa son simétricas respecto a y = x</p>
+                
+                <canvas id="graphCanvasQuadratic" width="600" height="600" style="border: 2px solid #2a5298; border-radius: 10px; max-width: 100%; background: white; display: block; margin: 15px auto;"></canvas>
+                
+                <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 20px; height: 3px; background: #1e3c72;"></div>
+                        <span style="font-size: 0.9em;">f(x) = (x-2)²-1 (x≥2)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 20px; height: 3px; background: #ff6b35;"></div>
+                        <span style="font-size: 0.9em;">f⁻¹(x) = 2+√(x+1)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div style="width: 20px; height: 3px; background: #00b894; border-top: 3px dashed #00b894;"></div>
+                        <span style="font-size: 0.9em;">y = x</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px; background: #d6e9f8; padding: 15px; border-radius: 10px;">
+                    <p><strong>Datos importantes:</strong></p>
+                    <p style="margin-top: 8px;">• Eje de simetría: x = 2</p>
+                    <p>• Vértice: (2, -1)</p>
+                    <p>• Dominio de f: [2, +∞[ (rama derecha)</p>
+                    <p>• Ámbito de f: [-1, +∞[</p>
+                    <p style="margin-top: 8px; color: #ff6b35; font-weight: bold;">• f⁻¹(x) = 2 + √(x+1)</p>
+                    <p>• Dominio de f⁻¹: [-1, +∞[</p>
+                    <p>• Ámbito de f⁻¹: [2, +∞[</p>
+                </div>
+
+                <button class="button button-primary" onclick="animateQuadraticReflection()" style="margin-top: 15px;">▶ Animar reflexión</button>
+                <button class="button button-secondary" onclick="resetQuadraticGraph()">Reiniciar</button>
+                <div id="animationStatusQuadratic" style="margin-top: 10px; min-height: 30px; font-weight: bold; color: #1e3c72;"></div>
+            </div>
+        </div>
+
+        </div>
+        <!-- FIN PESTAÑA GRÁFICAS -->
+
+        <!-- PESTAÑA 4: INTERVALOS -->
+        <div id="intervalos" class="tab-content">
+
+        <!-- SECCIÓN 7: INTERVALOS -->
+        <div class="section">
+            <div class="section-title">📏 Intervalos donde una función tiene inversa</div>
+            
+            <div class="card">
+                <div class="card-title">Problema: f(x) = x²</div>
+                <p>Ya vimos que f(x) = x² NO es uno a uno en todos los reales porque:</p>
+                <p style="margin-top: 8px;">f(2) = 4 y f(-2) = 4</p>
+                
+                <div class="warning-box" style="margin-top: 15px;">
+                    <p><strong>Pero...</strong> podemos restringir el dominio para que SÍ sea uno a uno.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Solución 1:</strong> Restringir a x ≥ 0</p>
+                <p style="margin-top: 10px;">Si consideramos f(x) = x² solo para x ≥ 0, entonces cada elemento de llegada proviene de un único elemento de partida positivo.</p>
+                <p style="margin-top: 8px; color: #00b894; font-weight: bold;">✓ En este intervalo SÍ tiene inversa: f⁻¹(x) = <span class="sqrt"><span class="sqrt-content">x</span></span></p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Solución 2:</strong> Restringir a x ≤ 0</p>
+                <p style="margin-top: 10px;">Si consideramos f(x) = x² solo para x ≤ 0, entonces cada elemento de llegada proviene de un único elemento de partida negativo.</p>
+                <p style="margin-top: 8px; color: #00b894; font-weight: bold;">✓ En este intervalo SÍ tiene inversa: f⁻¹(x) = -<span class="sqrt"><span class="sqrt-content">x</span></span></p>
+            </div>
+
+            <div class="interactive-box">
+                <p><strong>🎯 Actividad de análisis</strong></p>
+                <p style="margin-top: 10px;">Analiza la siguiente función y determina los intervalos donde tiene inversa:</p>
+                
+                <div style="background: white; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Función: f(x) = x² - 4</strong></p>
+                    
+                    <div class="note" style="margin-top: 15px;">
+                        <p><strong>💡 Recuerda:</strong> Las funciones cuadráticas f(x) = ax² + bx + c tienen un <strong>eje de simetría</strong> en x = <span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span></p>
+                        <p style="margin-top: 8px;">Para f(x) = x² - 4: el eje de simetría está en <strong>x = 0</strong></p>
+                        <p style="margin-top: 8px; font-style: italic;">A ambos lados del eje de simetría, la función repite valores, por eso NO es uno a uno en todos los reales.</p>
+                    </div>
+
+                    <p style="margin-top: 15px;"><strong>¿En qué intervalos esta función SÍ tiene inversa?</strong></p>
+                    <p style="font-size: 0.9em; margin-top: 8px;">(Puedes seleccionar más de uno)</p>
+                    
+                    <div class="quiz-option" onclick="selectQuizMultiple(this, false)">
+                        A) En todos los reales ℝ
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizMultiple(this, true)">
+                        B) En [0, +∞[ (desde el eje de simetría hacia la derecha)
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizMultiple(this, true)">
+                        C) En ]-∞, 0] (desde el eje de simetría hacia la izquierda)
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizMultiple(this, false)">
+                        D) En [-2, 2]
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizMultiple(this, true)">
+                        E) En [1, +∞[
+                    </div>
+                    
+                    <button class="button button-primary" onclick="checkIntervalosMultiple()" style="margin-top: 15px;">Verificar respuestas</button>
+                    <div id="feedbackIntervalosMultiple" class="hidden"></div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+        <!-- FIN PESTAÑA INTERVALOS -->
+
+        <!-- PESTAÑA 5: FUNCIÓN LINEAL -->
+        <div id="lineal" class="tab-content">
+
+        <!-- SECCIÓN 8: FUNCIÓN LINEAL -->
+        <div class="section">
+            <div class="section-title">📐 Función inversa de f(x) = mx + b</div>
+            
+            <div class="concept-box">
+                <h3>Procedimiento general</h3>
+                <p style="margin-top: 10px;">Para encontrar la inversa de cualquier función lineal f(x) = mx + b (con m ≠ 0):</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <span>Escribir y = mx + b</span>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <span>Intercambiar x y y: x = my + b</span>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">3</span>
+                <span>Despejar y: x - b = my</span>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">4</span>
+                <span>Dividir entre m: y = <span class="fraction"><span class="numerator">x - b</span><span class="denominator">m</span></span></span>
+            </div>
+
+            <div class="formula" style="margin-top: 15px;">f⁻¹(x) = <span class="fraction"><span class="numerator">x - b</span><span class="denominator">m</span></span> = <span class="fraction"><span class="numerator">1</span><span class="denominator">m</span></span>x - <span class="fraction"><span class="numerator">b</span><span class="denominator">m</span></span></div>
+
+            <div class="card">
+                <div class="card-title">📝 Ejemplo completo: f(x) = 3x + 6</div>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span>Identificamos: m = 3, b = 6</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span>Escribimos: y = 3x + 6</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Intercambiamos: x = 3y + 6</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span>Despejamos: x - 6 = 3y</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span>Dividimos: y = <span class="fraction"><span class="numerator">x - 6</span><span class="denominator">3</span></span></span>
+                </div>
+
+                <div class="formula" style="margin-top: 15px;">f⁻¹(x) = <span class="fraction"><span class="numerator">x - 6</span><span class="denominator">3</span></span> = <span class="fraction"><span class="numerator">1</span><span class="denominator">3</span></span>x - 2</div>
+            </div>
+
+            <div class="success-box">
+                <p><strong>✓ Verificación:</strong> Podemos comprobar que f(f⁻¹(x)) = x</p>
+                <p style="margin-top: 8px;">f(f⁻¹(x)) = f(<span class="fraction"><span class="numerator">1</span><span class="denominator">3</span></span>x - 2) = 3[<span class="fraction"><span class="numerator">1</span><span class="denominator">3</span></span>x - 2] + 6 = x - 6 + 6 = x ✓</p>
+            </div>
+
+            <div class="interactive-box">
+                <p><strong>🎮 Practica: Encuentra la inversa</strong></p>
+                <p style="margin-top: 10px;">Encuentra la inversa de f(x) = 5x - 10</p>
+                <div class="input-group">
+                    <label>Tu respuesta en la forma: <span class="fraction"><span class="numerator">1</span><span class="denominator">m</span></span>x + c</label>
+                    <input type="text" id="respuestaInversa" placeholder="Escribe tu respuesta aquí">
+                </div>
+                <p style="margin-top: 8px; font-size: 0.9em; font-style: italic;">Puedes escribir fracciones como: (1/3)x + 2  o  x/3 + 2  o  0.33x + 2</p>
+                <button class="button button-primary" onclick="verificarInversa()">Verificar respuesta</button>
+                <div id="feedbackInversa" class="hidden"></div>
+            </div>
+        </div>
+
+        </div>
+        <!-- FIN PESTAÑA FUNCIÓN LINEAL -->
+
+        <!-- PESTAÑA 6: FUNCIÓN CUADRÁTICA -->
+        <div id="cuadratica" class="tab-content">
+
+        <!-- SECCIÓN 8.5: FUNCIÓN INVERSA DE f(x) = ax²+bx+c -->
+        <div class="section">
+            <div class="section-title">📐 Función inversa de f(x) = ax² + bx + c</div>
+            
+            <div class="warning-box">
+                <p><strong>⚠️ Recordatorio importante:</strong></p>
+                <p style="margin-top: 10px;">Las funciones cuadráticas NO son uno a uno en todos los reales. Debemos <strong>restringir el dominio</strong> para que tengan inversa.</p>
+            </div>
+
+            <div class="concept-box">
+                <h3>🔑 Forma canónica</h3>
+                <p style="margin-top: 10px;">Para encontrar la inversa de una función cuadrática, primero la expresamos en <strong>forma canónica</strong>:</p>
+                <div class="formula" style="margin-top: 15px;">f(x) = a(x - h)² + k</div>
+                <p style="margin-top: 10px;">Donde:</p>
+                <p style="margin-left: 15px;">• <strong>h</strong> = <span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span> (eje de simetría)</p>
+                <p style="margin-left: 15px;">• <strong>k</strong> = f(h) (valor de la función en el vértice)</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📏 Dominio inyectivo máximo</div>
+                <p style="margin-top: 10px;">El <strong>dominio inyectivo máximo</strong> es el intervalo más grande donde la función es uno a uno.</p>
+                
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>Regla práctica:</strong></p>
+                    <p style="margin-top: 8px;">Usamos el <strong>eje de simetría</strong> x = <span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span> como punto de partida:</p>
+                    <p style="margin-top: 10px;">• Si <strong>a > 0</strong> (parábola abre hacia arriba):</p>
+                    <p style="margin-left: 20px;">- Dominio: [<span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span>, +∞[ o ]-∞, <span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span>]</p>
+                    <p style="margin-top: 8px;">• Si <strong>a < 0</strong> (parábola abre hacia abajo):</p>
+                    <p style="margin-left: 20px;">- Dominio: [<span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span>, +∞[ o ]-∞, <span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span>]</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📝 Procedimiento para encontrar la inversa</div>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span>Expresar f(x) en forma canónica: f(x) = a(x - h)² + k</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span>Restringir el dominio (usar x ≥ h o x ≤ h)</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Escribir y = a(x - h)² + k</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span>Intercambiar x e y: x = a(y - h)² + k</span>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span>Despejar y:</span>
+                </div>
+                
+                <div style="margin-left: 45px; margin-top: 10px;">
+                    <p>• Restar k: x - k = a(y - h)²</p>
+                    <p style="margin-top: 5px;">• Dividir entre a: <span class="fraction"><span class="numerator">x - k</span><span class="denominator">a</span></span> = (y - h)²</p>
+                    <p style="margin-top: 5px;">• Aplicar raíz: ±<span class="sqrt"><span class="sqrt-content"><span class="fraction"><span class="numerator">x - k</span><span class="denominator">a</span></span></span></span> = y - h</p>
+                    <p style="margin-top: 5px;">• Despejar y: y = h ± <span class="sqrt"><span class="sqrt-content"><span class="fraction"><span class="numerator">x - k</span><span class="denominator">a</span></span></span></span></p>
+                </div>
+                
+                <div class="step" style="margin-top: 15px;">
+                    <span class="step-number">6</span>
+                    <span>Elegir el signo según el dominio restringido:</span>
+                </div>
+                
+                <div style="margin-left: 45px; margin-top: 10px;">
+                    <p>• Si x ≥ h (rama derecha): usar y = h + <span class="sqrt"><span class="sqrt-content"><span class="fraction"><span class="numerator">x - k</span><span class="denominator">a</span></span></span></span></p>
+                    <p style="margin-top: 5px;">• Si x ≤ h (rama izquierda): usar y = h - <span class="sqrt"><span class="sqrt-content"><span class="fraction"><span class="numerator">x - k</span><span class="denominator">a</span></span></span></span></p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>📝 Ejemplo completo: f(x) = x² - 4x + 3</strong></p>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span>Encontrar el eje de simetría:</span>
+                </div>
+                <p style="margin-left: 45px; margin-top: 5px;">h = <span class="fraction"><span class="numerator">-b</span><span class="denominator">2a</span></span> = <span class="fraction"><span class="numerator">-(-4)</span><span class="denominator">2(1)</span></span> = <span class="fraction"><span class="numerator">4</span><span class="denominator">2</span></span> = 2</p>
+                
+                <div class="step" style="margin-top: 10px;">
+                    <span class="step-number">2</span>
+                    <span>Encontrar k:</span>
+                </div>
+                <p style="margin-left: 45px; margin-top: 5px;">k = f(2) = (2)² - 4(2) + 3 = 4 - 8 + 3 = -1</p>
+                
+                <div class="step" style="margin-top: 10px;">
+                    <span class="step-number">3</span>
+                    <span>Forma canónica:</span>
+                </div>
+                <div class="formula" style="margin-top: 10px;">f(x) = (x - 2)² - 1</div>
+                
+                <div class="step" style="margin-top: 10px;">
+                    <span class="step-number">4</span>
+                    <span>Restringir dominio a [2, +∞[ (rama derecha)</span>
+                </div>
+                
+                <div class="step" style="margin-top: 10px;">
+                    <span class="step-number">5</span>
+                    <span>Encontrar la inversa:</span>
+                </div>
+                <div style="margin-left: 45px; margin-top: 10px;">
+                    <p>y = (x - 2)² - 1</p>
+                    <p style="margin-top: 5px;">x = (y - 2)² - 1</p>
+                    <p style="margin-top: 5px;">x + 1 = (y - 2)²</p>
+                    <p style="margin-top: 5px;"><span class="sqrt"><span class="sqrt-content">x + 1</span></span> = y - 2 (solo raíz positiva porque x ≥ 2)</p>
+                    <p style="margin-top: 5px;">y = 2 + <span class="sqrt"><span class="sqrt-content">x + 1</span></span></p>
+                </div>
+                
+                <div class="formula" style="margin-top: 15px;">f⁻¹(x) = 2 + <span class="sqrt"><span class="sqrt-content">x + 1</span></span></div>
+                
+                <div class="success-box" style="margin-top: 15px;">
+                    <p><strong>Dominio y ámbito de f⁻¹:</strong></p>
+                    <p style="margin-top: 8px;">• Dominio de f⁻¹: [-1, +∞[ (= ámbito de f)</p>
+                    <p>• Ámbito de f⁻¹: [2, +∞[ (= dominio restringido de f)</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">✓ Verificación</div>
+                <p style="margin-top: 10px;">Podemos verificar que f(f⁻¹(x)) = x:</p>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p>f(f⁻¹(x)) = f(2 + <span class="sqrt"><span class="sqrt-content">x + 1</span></span>)</p>
+                    <p style="margin-top: 8px;">= (2 + <span class="sqrt"><span class="sqrt-content">x + 1</span></span> - 2)² - 1</p>
+                    <p style="margin-top: 8px;">= (<span class="sqrt"><span class="sqrt-content">x + 1</span></span>)² - 1</p>
+                    <p style="margin-top: 8px;">= (x + 1) - 1</p>
+                    <p style="margin-top: 8px;">= x ✓</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>💡 Puntos clave para recordar:</strong></p>
+                <p style="margin-top: 10px;">1. Siempre encuentra el eje de simetría h = -b/(2a)</p>
+                <p>2. La forma canónica facilita el despeje</p>
+                <p>3. Debes restringir el dominio para que la función sea uno a uno</p>
+                <p>4. El signo de la raíz depende del dominio elegido</p>
+                <p>5. El dominio inyectivo máximo parte del eje de simetría</p>
+            </div>
+        </div>
+
+        </div>
+        <!-- FIN PESTAÑA FUNCIÓN CUADRÁTICA -->
+
+        <!-- PESTAÑA 7: PRÁCTICA -->
+        <div id="practica" class="tab-content">
+
+        <!-- SECCIÓN 9: ACTIVIDADES INTERACTIVAS -->
+        <div class="section">
+            <div class="section-title">🎯 Actividades interactivas</div>
+            
+            <div class="card">
+                <div class="card-title">Actividad 1: ¿Tiene inversa?</div>
+                <p style="margin-bottom: 15px;">Selecciona las funciones que SÍ tienen inversa en todos los reales:</p>
+                <div class="quiz-option" onclick="selectQuiz(this, true)">
+                    A) f(x) = 5x - 3
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, false)">
+                    B) f(x) = x² + 4
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, true)">
+                    C) f(x) = -2x + 7
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, false)">
+                    D) f(x) = |x|
+                </div>
+                <button class="button" onclick="checkActivity1()">Verificar respuestas</button>
+                <div id="feedbackAct1" class="hidden"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Actividad 1.1: Condiciones para la inversa</div>
+                <p style="margin-bottom: 15px;">¿Cuál es la condición necesaria para que una función tenga inversa?</p>
+                <div class="quiz-option" onclick="selectSingleQuiz2(this, false)">
+                    A) Debe ser una función cuadrática
+                </div>
+                <div class="quiz-option" onclick="selectSingleQuiz2(this, true)">
+                    B) Debe ser una función uno a uno (inyectiva)
+                </div>
+                <div class="quiz-option" onclick="selectSingleQuiz2(this, false)">
+                    C) Debe pasar por el origen
+                </div>
+                <div class="quiz-option" onclick="selectSingleQuiz2(this, false)">
+                    D) Debe ser siempre creciente
+                </div>
+                <button class="button" onclick="checkConditions()">Verificar</button>
+                <div id="feedbackConditions" class="hidden"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Actividad 2: Identificación de gráficas inversas</div>
+                <p style="margin-bottom: 10px;">Observa los siguientes pares de funciones. ¿Son una función y su inversa?</p>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Par 1:</strong></p>
+                    <p>• Función A: Pasa por los puntos (0, 3), (1, 5), (2, 7)</p>
+                    <p>• Función B: Pasa por los puntos (3, 0), (5, 1), (7, 2)</p>
+                </div>
+                
+                <div class="quiz-option" onclick="selectSingleQuizGraph(this, true)">
+                    Sí, son función inversa una de la otra
+                </div>
+                <div class="quiz-option" onclick="selectSingleQuizGraph(this, false)">
+                    No, no son función inversa una de la otra
+                </div>
+                <button class="button" onclick="checkGraphPair()">Verificar</button>
+                <div id="feedbackGraphPair" class="hidden"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Actividad 3: Emparejamiento</div>
+                <p style="margin-bottom: 15px;">Relaciona cada función con su inversa:</p>
+                
+                <div class="grid-2">
+                    <div style="background: #d6e9f8; padding: 15px; border-radius: 8px;">
+                        <p><strong>Funciones:</strong></p>
+                        <p>1. f(x) = 2x + 4</p>
+                        <p>2. f(x) = -x + 5</p>
+                        <p>3. f(x) = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span>x - 3</p>
+                    </div>
+                    <div style="background: #ffe0d1; padding: 15px; border-radius: 8px;">
+                        <p><strong>Inversas:</strong></p>
+                        <p>A. f⁻¹(x) = 2x + 6</p>
+                        <p>B. f⁻¹(x) = -x + 5</p>
+                        <p>C. f⁻¹(x) = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span>x - 2</p>
+                    </div>
+                </div>
+                
+                <div class="input-group" style="margin-top: 15px;">
+                    <label>1 con:</label>
+                    <input type="text" id="match1" maxlength="1" style="width: 60px; text-transform: uppercase;">
+                </div>
+                <div class="input-group">
+                    <label>2 con:</label>
+                    <input type="text" id="match2" maxlength="1" style="width: 60px; text-transform: uppercase;">
+                </div>
+                <div class="input-group">
+                    <label>3 con:</label>
+                    <input type="text" id="match3" maxlength="1" style="width: 60px; text-transform: uppercase;">
+                </div>
+                <button class="button button-primary" onclick="checkMatching()">Verificar</button>
+                <div id="feedbackMatch" class="hidden"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Actividad 4: Cálculos con funciones inversas</div>
+                <p style="margin-bottom: 10px;">Dada la función f(x) = 3x + 6 y su inversa f⁻¹(x) = <span class="fraction"><span class="numerator">x - 6</span><span class="denominator">3</span></span></p>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>a) Calcula la imagen de f⁻¹(12):</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="imagen1" placeholder="Respuesta">
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>b) Calcula la preimagen de 9 en f⁻¹(x):</strong></p>
+                    <p style="font-size: 0.9em; font-style: italic;">(Es decir, encuentra x tal que f⁻¹(x) = 9)</p>
+                    <div class="input-group">
+                        <input type="number" id="preimagen1" placeholder="Respuesta">
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>c) Dominio y ámbito de f⁻¹(x):</strong></p>
+                    <p style="margin-top: 10px;">Si f(x) tiene dominio ℝ y ámbito ℝ, entonces:</p>
+                    <p style="margin-top: 8px;">Dominio de f⁻¹(x) = <input type="text" id="dominio1" placeholder="ℝ" style="width: 100px; display: inline-block;"></p>
+                    <p style="margin-top: 8px;">Ámbito de f⁻¹(x) = <input type="text" id="ambito1" placeholder="ℝ" style="width: 100px; display: inline-block;"></p>
+                </div>
+                
+                <button class="button button-primary" onclick="checkCalculations()">Verificar todas las respuestas</button>
+                <div id="feedbackCalculations" class="hidden"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Actividad 5: Determinación algebraica y gráfica</div>
+                <p style="margin-bottom: 15px;">Dada la función f(x) = 2x - 4</p>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>a) Encuentra algebraicamente la función inversa:</strong></p>
+                    <div class="input-group">
+                        <label>f⁻¹(x) = </label>
+                        <input type="text" id="inversaAlgebra" placeholder="Escribe tu respuesta">
+                    </div>
+                    <p style="margin-top: 8px; font-size: 0.9em; font-style: italic;">Ejemplos de formato: (1/2)x + 2  o  x/2 + 2  o  0.5x + 2</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>b) Determina dos puntos de la gráfica de f⁻¹(x):</strong></p>
+                    <p style="font-size: 0.9em; margin-bottom: 10px;">Si f(x) pasa por (2, 0) y (3, 2), ¿por qué puntos pasa f⁻¹(x)?</p>
+                    <p>Punto 1: (<input type="number" id="punto1x" placeholder="x" style="width: 60px;">, <input type="number" id="punto1y" placeholder="y" style="width: 60px;">)</p>
+                    <p style="margin-top: 8px;">Punto 2: (<input type="number" id="punto2x" placeholder="x" style="width: 60px;">, <input type="number" id="punto2y" placeholder="y" style="width: 60px;">)</p>
+                </div>
+                
+                <button class="button button-primary" onclick="checkAlgebraicGraphic()">Verificar</button>
+                <div id="feedbackAlgGraph" class="hidden"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Actividad 6: Aplicación del cilindro</div>
+                <p>Resuelve el siguiente problema:</p>
+                <div class="example-box">
+                    <p>Una fábrica necesita producir envases cilíndricos de 750 cm³ con una altura de 15 cm. ¿Qué radio deben tener?</p>
+                </div>
+                <div class="input-group">
+                    <label>Radio en cm (redondea a 2 decimales):</label>
+                    <input type="number" id="cilindroProblema" step="0.01">
+                </div>
+                <button class="button button-primary" onclick="checkCilindro()">Verificar</button>
+                <div id="feedbackCilindro" class="hidden"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Actividad 7: Inversa de funciones cuadráticas</div>
+                <p style="margin-bottom: 15px;">Dada la función f(x) = x² + 6x + 8 con dominio [-3, +∞[</p>
+                
+                <div style="background: #d6e9f8; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Información:</strong></p>
+                    <p style="margin-top: 8px;">• Forma canónica: f(x) = (x + 3)² - 1</p>
+                    <p>• Eje de simetría: x = -3</p>
+                    <p>• Vértice: (-3, -1)</p>
+                    <p>• Ámbito de f: [-1, +∞[</p>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>a) ¿Cuál es la función inversa de f?</strong></p>
+                    <div class="quiz-option" onclick="selectQuizInversaQuad(this, false)" style="margin-top: 10px;">
+                        A) f⁻¹(x) = -3 - √(x + 1)
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizInversaQuad(this, true)">
+                        B) f⁻¹(x) = -3 + √(x + 1)
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizInversaQuad(this, false)">
+                        C) f⁻¹(x) = 3 + √(x - 1)
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizInversaQuad(this, false)">
+                        D) f⁻¹(x) = √(x + 1) - 3
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>b) ¿Cuál es el dominio de f⁻¹?</strong></p>
+                    <div class="quiz-option" onclick="selectQuizDominioQuad(this, true)" style="margin-top: 10px;">
+                        A) [-1, +∞[
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizDominioQuad(this, false)">
+                        B) [-3, +∞[
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizDominioQuad(this, false)">
+                        C) [0, +∞[
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizDominioQuad(this, false)">
+                        D) ℝ
+                    </div>
+                </div>
+
+                <button class="button button-primary" onclick="checkQuadraticInverse()" style="margin-top: 15px;">Verificar respuestas</button>
+                <div id="feedbackQuadInverse" class="hidden"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Actividad 8: Análisis de funciones cuadráticas</div>
+                <p style="margin-bottom: 15px;">Para cada función cuadrática, determina su inversa con el dominio dado:</p>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p><strong>Función: g(x) = x² - 4x + 3 con dominio [2, +∞[</strong></p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Ayuda: Primero expresala en forma canónica</p>
+                    
+                    <p style="margin-top: 15px;">¿Cuál es la inversa?</p>
+                    <div class="quiz-option" onclick="selectQuizG(this, false)" style="margin-top: 10px;">
+                        A) g⁻¹(x) = 2 - √(x + 1)
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizG(this, true)">
+                        B) g⁻¹(x) = 2 + √(x + 1)
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizG(this, false)">
+                        C) g⁻¹(x) = √(x - 1) + 2
+                    </div>
+                    <div class="quiz-option" onclick="selectQuizG(this, false)">
+                        D) g⁻¹(x) = 4 + √(x - 3)
+                    </div>
+                </div>
+
+                <button class="button button-primary" onclick="checkGInverse()">Verificar</button>
+                <div id="feedbackGInverse" class="hidden"></div>
+            </div>
+        </div>
+
+        </div>
+        <!-- FIN PESTAÑA PRÁCTICA -->
+
+        <!-- PESTAÑA 8: RESUMEN -->
+        <div id="resumen" class="tab-content">
+
+        <!-- SECCIÓN 10: CIERRE Y FORMALIZACIÓN -->
+        <div class="section">
+            <div class="section-title">📚 Resumen Completo: Función Inversa</div>
+            
+            <div class="concept-box">
+                <h3>🎯 Habilidades desarrolladas</h3>
+                <p style="margin-top: 10px;">✓ Identificar las condiciones para que una función tenga inversa</p>
+                <p>✓ Relacionar la gráfica de una función con la gráfica de su inversa</p>
+                <p>✓ Determinar intervalos donde una función tiene inversa</p>
+                <p>✓ Determinar y graficar la función inversa de f(x) = mx + b</p>
+                <p>✓ Calcular imagen y preimagen de una función inversa</p>
+                <p>✓ Determinar el dominio y ámbito de una función inversa</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📖 Definición y concepto</div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Idea intuitiva:</strong></p>
+                    <p style="margin-top: 8px;">Una función f transforma elementos de partida (x) en elementos de llegada (y). La función inversa f⁻¹ hace el proceso contrario.</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Definición formal:</strong></p>
+                    <p style="margin-top: 8px;">Sea f: A → B una función biyectiva. La función inversa f⁻¹: B → A cumple:</p>
+                    <p style="margin-left: 15px; margin-top: 5px;">• f(f⁻¹(y)) = y para todo y ∈ B</p>
+                    <p style="margin-left: 15px;">• f⁻¹(f(x)) = x para todo x ∈ A</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔑 Condiciones para que exista la inversa</div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>1. Condición necesaria y suficiente:</strong></p>
+                    <p style="margin-top: 8px;">Una función tiene inversa si y solo si es <strong>uno a uno</strong> (inyectiva).</p>
+                    <p style="margin-top: 8px; font-style: italic;">Esto significa: diferentes elementos de partida producen diferentes elementos de llegada.</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>2. Funciones simétricas:</strong></p>
+                    <p style="margin-top: 8px;">Las funciones cuadráticas f(x) = x² y de valor absoluto f(x) = |x| NO tienen inversa en todos los reales.</p>
+                    <p style="margin-top: 8px;"><strong>Solución:</strong> Restringir el dominio usando el eje de simetría.</p>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>3. Prueba de la recta horizontal:</strong></p>
+                    <p style="margin-top: 8px;">Si cada recta horizontal corta la gráfica en máximo un punto, la función es uno a uno.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📐 Procedimiento para encontrar la inversa</div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Método algebraico:</strong></p>
+                    <ol style="margin-top: 8px; margin-left: 20px;">
+                        <li>Escribir y = f(x)</li>
+                        <li>Intercambiar x e y</li>
+                        <li>Despejar y</li>
+                        <li>La expresión resultante es f⁻¹(x)</li>
+                    </ol>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Para funciones lineales f(x) = mx + b (m ≠ 0):</strong></p>
+                    <p style="margin-top: 8px; margin-left: 15px;">f⁻¹(x) = <span class="fraction"><span class="numerator">x - b</span><span class="denominator">m</span></span> = <span class="fraction"><span class="numerator">1</span><span class="denominator">m</span></span>x - <span class="fraction"><span class="numerator">b</span><span class="denominator">m</span></span></p>
+                    <p style="margin-top: 5px; margin-left: 15px; font-size: 0.9em; font-style: italic;">(Ambas formas son correctas)</p>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Para funciones cuadráticas f(x) = ax² + bx + c:</strong></p>
+                    <ol style="margin-top: 8px; margin-left: 20px;">
+                        <li>Expresar en forma canónica: f(x) = a(x - h)² + k</li>
+                        <li>Eje de simetría: h = -b/(2a)</li>
+                        <li>Restringir dominio: [h, +∞[ o ]-∞, h]</li>
+                        <li>Despejar: f⁻¹(x) = h ± <span class="sqrt"><span class="sqrt-content"><span class="fraction"><span class="numerator">x - k</span><span class="denominator">a</span></span></span></span></li>
+                    </ol>
+                    <p style="margin-top: 5px; margin-left: 15px; font-size: 0.9em; font-style: italic;">El signo depende del dominio elegido</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📊 Propiedades gráficas</div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Simetría:</strong></p>
+                    <p style="margin-top: 8px;">La gráfica de f y f⁻¹ son simétricas respecto a la recta y = x.</p>
+                    <p style="margin-top: 8px;">Si (a, b) está en f, entonces (b, a) está en f⁻¹.</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Intervalos:</strong></p>
+                    <p style="margin-top: 8px;">Para funciones cuadráticas, restringir el dominio a intervalos donde la función sea monótona (creciente o decreciente).</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔄 Dominio y Ámbito</div>
+                
+                <div style="background: #d6e9f8; padding: 15px; border-radius: 8px; margin: 10px 0; border: 2px solid #2a5298;">
+                    <p><strong>Intercambio fundamental:</strong></p>
+                    <p style="margin-top: 8px;">• <strong>Dominio de f⁻¹ = Ámbito de f</strong></p>
+                    <p>• <strong>Ámbito de f⁻¹ = Dominio de f</strong></p>
+                    <p style="margin-top: 10px; font-style: italic;">Si f: A → B, entonces f⁻¹: B → A</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔢 Cálculos con la función inversa</div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Imagen:</strong> f⁻¹(a) es el valor que resulta al evaluar f⁻¹ en a.</p>
+                    <p style="margin-top: 5px; font-size: 0.9em; font-style: italic;">Ejemplo: Si f⁻¹(x) = (x-6)/3, entonces f⁻¹(12) = 2</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Preimagen:</strong> Encontrar x tal que f⁻¹(x) = b.</p>
+                    <p style="margin-top: 5px; font-size: 0.9em; font-style: italic;">Ejemplo: Si f⁻¹(x) = b, resolver la ecuación para encontrar x</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📝 Notación de intervalos</div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p>• <strong>[a, b]</strong> → incluye ambos extremos</p>
+                    <p>• <strong>]a, b]</strong> → excluye a, incluye b</p>
+                    <p>• <strong>[a, b[</strong> → incluye a, excluye b</p>
+                    <p>• <strong>]a, b[</strong> → excluye ambos extremos</p>
+                    <p style="margin-top: 8px; font-size: 0.9em; font-style: italic;">Ejemplo: ]2, 4] representa de 2 a 4, sin incluir 2</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">💡 Aplicaciones importantes</div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>1. Cilindro:</strong> De V(r) = πr²h se obtiene r(V) = <span class="sqrt"><span class="sqrt-content"><span class="fraction"><span class="numerator">V</span><span class="denominator">πh</span></span></span></span></p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>2. Temperatura:</strong> De F(C) = <span class="fraction"><span class="numerator">9</span><span class="denominator">5</span></span>C + 32 se obtiene C(F) = <span class="fraction"><span class="numerator">5</span><span class="denominator">9</span></span>(F - 32)</p>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <p><strong>💪 ¡Excelente trabajo!</strong></p>
+                <p style="margin-top: 8px;">Has completado el estudio completo de la función inversa. Este resumen contiene todos los conceptos, procedimientos y propiedades esenciales.</p>
+                <p style="margin-top: 8px;"><strong>Recomendación:</strong> Practica resolviendo ejercicios diversos y aplica estos conceptos a situaciones reales para consolidar tu aprendizaje.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border-radius: 15px; color: white;">
+                <p style="font-size: 1.1em; font-weight: bold;">Profesora: Adriana Arias</p>
+            </div>
+        </div>
+        <!-- FIN PESTAÑA RESUMEN -->
+
+    </div>
+
+    <script>
+        // Función para cambiar de pestaña
+        function openTab(tabName) {
+            // Ocultar todos los contenidos
+            const contents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            
+            // Desactivar todas las pestañas
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            // Mostrar el contenido seleccionado
+            document.getElementById(tabName).classList.add('active');
+            
+            // Activar la pestaña seleccionada
+            event.target.classList.add('active');
+            
+            // Scroll al inicio del contenido
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función para calcular el radio del cilindro
+        function calcularRadio() {
+            const V = parseFloat(document.getElementById('cilindroV').value);
+            const h = parseFloat(document.getElementById('cilindroH').value);
+            
+            if (V <= 0 || h <= 0) {
+                document.getElementById('resultadoRadio').innerHTML = 
+                    '<div class="feedback incorrect">⚠️ El volumen y la altura deben ser positivos.</div>';
+                document.getElementById('resultadoRadio').classList.remove('hidden');
+                return;
+            }
+            
+            const r = Math.sqrt(V / (Math.PI * h));
+            
+            document.getElementById('resultadoRadio').innerHTML = 
+                `<div class="feedback correct">
+                    <p><strong>✓ Resultado:</strong></p>
+                    <p style="margin-top: 8px;">Radio necesario: <strong>${r.toFixed(2)} cm</strong></p>
+                    <p style="margin-top: 8px; font-size: 0.9em;">Cálculo: r = √(${V}/(π·${h})) = √(${(V/(Math.PI*h)).toFixed(2)}) ≈ ${r.toFixed(2)} cm</p>
+                </div>`;
+            document.getElementById('resultadoRadio').classList.remove('hidden');
+        }
+
+        // Función para convertir Fahrenheit a Celsius
+        function convertirACelsius() {
+            const F = parseFloat(document.getElementById('tempF').value);
+            const C = (5/9) * (F - 32);
+            
+            document.getElementById('resultadoTemp').innerHTML = 
+                `<div class="feedback correct">
+                    <p><strong>✓ Resultado:</strong></p>
+                    <p style="margin-top: 8px;">${F}°F = <strong>${C.toFixed(2)}°C</strong></p>
+                    <p style="margin-top: 8px; font-size: 0.9em;">Cálculo: C = (5/9)·(${F} - 32) = (5/9)·${(F-32).toFixed(2)} ≈ ${C.toFixed(2)}°C</p>
+                </div>`;
+            document.getElementById('resultadoTemp').classList.remove('hidden');
+        }
+
+        // Dibujar la gráfica
+        function drawGraph() {
+            const canvas = document.getElementById('graphCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scale = 50;
+
+            // Limpiar canvas
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            // Función para convertir coordenadas
+            function toCanvasX(x) { return centerX + x * scale; }
+            function toCanvasY(y) { return centerY - y * scale; }
+
+            // Dibujar grid suave
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 0.5;
+            for (let i = -6; i <= 6; i++) {
+                if (i !== 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(toCanvasX(i), 0);
+                    ctx.lineTo(toCanvasX(i), height);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(0, toCanvasY(i));
+                    ctx.lineTo(width, toCanvasY(i));
+                    ctx.stroke();
+                }
+            }
+
+            // Dibujar ejes
+            ctx.strokeStyle = '#666';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+
+            // Dibujar y = x
+            ctx.strokeStyle = '#00b894';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([8, 4]);
+            ctx.beginPath();
+            ctx.moveTo(toCanvasX(-6), toCanvasY(-6));
+            ctx.lineTo(toCanvasX(6), toCanvasY(6));
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Dibujar f(x) = 2x + 1
+            ctx.strokeStyle = '#1e3c72';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let x = -6; x <= 6; x += 0.1) {
+                const y = 2 * x + 1;
+                if (x === -6) {
+                    ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                } else {
+                    ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                }
+            }
+            ctx.stroke();
+
+            // Dibujar f^-1(x) = (x-1)/2
+            ctx.strokeStyle = '#ff6b35';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let x = -6; x <= 6; x += 0.1) {
+                const y = (x - 1) / 2;
+                if (x === -6) {
+                    ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                } else {
+                    ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                }
+            }
+            ctx.stroke();
+        }
+
+        // Variables para la animación
+        let animationFrame = null;
+        let isAnimating = false;
+
+        // Función de animación de reflexión
+        function animateReflection() {
+            if (isAnimating) return;
+            
+            const canvas = document.getElementById('graphCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scale = 50;
+
+            function toCanvasX(x) { return centerX + x * scale; }
+            function toCanvasY(y) { return centerY - y * scale; }
+
+            const duration = 3000; // 3 segundos
+            const startTime = Date.now();
+            isAnimating = true;
+
+            document.getElementById('animationStatus').textContent = '🔄 Observa cómo la función azul se refleja sobre la recta y = x...';
+
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Efecto de easing para suavizar
+                const easeProgress = progress < 0.5 
+                    ? 2 * progress * progress 
+                    : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                // Limpiar canvas
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+
+                // Dibujar grid suave
+                ctx.strokeStyle = '#e0e0e0';
+                ctx.lineWidth = 0.5;
+                for (let i = -6; i <= 6; i++) {
+                    if (i !== 0) {
+                        ctx.beginPath();
+                        ctx.moveTo(toCanvasX(i), 0);
+                        ctx.lineTo(toCanvasX(i), height);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(0, toCanvasY(i));
+                        ctx.lineTo(width, toCanvasY(i));
+                        ctx.stroke();
+                    }
+                }
+
+                // Dibujar ejes
+                ctx.strokeStyle = '#666';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, centerY);
+                ctx.lineTo(width, centerY);
+                ctx.moveTo(centerX, 0);
+                ctx.lineTo(centerX, height);
+                ctx.stroke();
+
+                // Dibujar y = x (línea de reflexión) - destacada
+                ctx.strokeStyle = '#00b894';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([8, 4]);
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(-6), toCanvasY(-6));
+                ctx.lineTo(toCanvasX(6), toCanvasY(6));
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Dibujar f^-1(x) = (x-1)/2 (destino, semi-transparente al inicio)
+                ctx.strokeStyle = '#ff6b35';
+                ctx.lineWidth = 3;
+                ctx.globalAlpha = 0.3 + 0.7 * easeProgress;
+                ctx.beginPath();
+                for (let x = -6; x <= 6; x += 0.1) {
+                    const y = (x - 1) / 2;
+                    if (x === -6) {
+                        ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                    } else {
+                        ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                    }
+                }
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+
+                // Dibujar f(x) = 2x + 1 con transformación de reflexión
+                ctx.strokeStyle = '#1e3c72';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                
+                for (let x = -6; x <= 6; x += 0.1) {
+                    const y = 2 * x + 1;
+                    
+                    // Interpolar entre (x,y) y (y,x) - reflexión sobre y=x
+                    const reflectedX = x + (y - x) * easeProgress;
+                    const reflectedY = y + (x - y) * easeProgress;
+                    
+                    if (x === -6) {
+                        ctx.moveTo(toCanvasX(reflectedX), toCanvasY(reflectedY));
+                    } else {
+                        ctx.lineTo(toCanvasX(reflectedX), toCanvasY(reflectedY));
+                    }
+                }
+                ctx.stroke();
+
+                // Dibujar puntos de ejemplo para mostrar la transformación
+                if (progress > 0.1) {
+                    const examplePoints = [
+                        {x: 0, y: 1, label: '(0,1)'},
+                        {x: 1, y: 3, label: '(1,3)'},
+                        {x: -1, y: -1, label: '(-1,-1)'}
+                    ];
+
+                    examplePoints.forEach(point => {
+                        const reflectedX = point.x + (point.y - point.x) * easeProgress;
+                        const reflectedY = point.y + (point.x - point.y) * easeProgress;
+                        
+                        // Punto original
+                        ctx.fillStyle = '#1e3c72';
+                        ctx.globalAlpha = 1 - easeProgress * 0.5;
+                        ctx.beginPath();
+                        ctx.arc(toCanvasX(point.x), toCanvasY(point.y), 5, 0, Math.PI * 2);
+                        ctx.fill();
+                        
+                        // Punto reflejado
+                        ctx.fillStyle = '#ff6b35';
+                        ctx.globalAlpha = easeProgress;
+                        ctx.beginPath();
+                        ctx.arc(toCanvasX(reflectedX), toCanvasY(reflectedY), 5, 0, Math.PI * 2);
+                        ctx.fill();
+                        
+                        // Línea de conexión
+                        ctx.strokeStyle = '#666';
+                        ctx.lineWidth = 1;
+                        ctx.globalAlpha = 0.3;
+                        ctx.setLineDash([2, 2]);
+                        ctx.beginPath();
+                        ctx.moveTo(toCanvasX(point.x), toCanvasY(point.y));
+                        ctx.lineTo(toCanvasX(reflectedX), toCanvasY(reflectedY));
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                        ctx.globalAlpha = 1;
+                    });
+                }
+
+                if (progress < 1) {
+                    animationFrame = requestAnimationFrame(animate);
+                } else {
+                    isAnimating = false;
+                    document.getElementById('animationStatus').innerHTML = '✅ ¡Observa! Al reflejar f(x) sobre y = x, obtenemos f⁻¹(x)<br><span style="font-size: 0.9em;">Ambas funciones son simétricas respecto a la recta y = x</span>';
+                }
+            }
+
+            animate();
+        }
+
+        // Función para reiniciar la gráfica
+        function resetGraph() {
+            if (animationFrame) {
+                cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+            }
+            isAnimating = false;
+            document.getElementById('animationStatus').textContent = '';
+            drawGraph();
+        }
+
+        // ========== GRÁFICA CUADRÁTICA ==========
+        
+        // Función para dibujar la gráfica cuadrática inicial
+        function drawQuadraticGraph() {
+            const canvas = document.getElementById('graphCanvasQuadratic');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scale = 60;
+
+            function toCanvasX(x) { return centerX + x * scale; }
+            function toCanvasY(y) { return centerY - y * scale; }
+
+            // Limpiar canvas
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            // Dibujar grid
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 0.5;
+            for (let i = -5; i <= 5; i++) {
+                if (i !== 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(toCanvasX(i), 0);
+                    ctx.lineTo(toCanvasX(i), height);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(0, toCanvasY(i));
+                    ctx.lineTo(width, toCanvasY(i));
+                    ctx.stroke();
+                }
+            }
+
+            // Dibujar ejes
+            ctx.strokeStyle = '#666';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+
+            // Dibujar y = x
+            ctx.strokeStyle = '#00b894';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([8, 4]);
+            ctx.beginPath();
+            ctx.moveTo(toCanvasX(-5), toCanvasY(-5));
+            ctx.lineTo(toCanvasX(5), toCanvasY(5));
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Dibujar f(x) = (x-2)²-1 para x >= 2
+            ctx.strokeStyle = '#1e3c72';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            let firstPoint = true;
+            for (let x = 2; x <= 5; x += 0.05) {
+                const y = Math.pow(x - 2, 2) - 1;
+                if (y > 5) continue;
+                
+                if (firstPoint) {
+                    ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                    firstPoint = false;
+                } else {
+                    ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                }
+            }
+            ctx.stroke();
+
+            // Vértice
+            ctx.fillStyle = '#1e3c72';
+            ctx.beginPath();
+            ctx.arc(toCanvasX(2), toCanvasY(-1), 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Dibujar f⁻¹(x) = 2 + √(x+1)
+            ctx.strokeStyle = '#ff6b35';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            firstPoint = true;
+            for (let x = -1; x <= 5; x += 0.05) {
+                const y = 2 + Math.sqrt(x + 1);
+                if (y > 5) continue;
+                
+                if (firstPoint) {
+                    ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                    firstPoint = false;
+                } else {
+                    ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                }
+            }
+            ctx.stroke();
+
+            // Eje de simetría
+            ctx.strokeStyle = '#9b59b6';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(toCanvasX(2), 0);
+            ctx.lineTo(toCanvasX(2), height);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        let animationFrameQuadratic = null;
+        let isAnimatingQuadratic = false;
+
+        function animateQuadraticReflection() {
+            if (isAnimatingQuadratic) return;
+            
+            const canvas = document.getElementById('graphCanvasQuadratic');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scale = 60;
+
+            function toCanvasX(x) { return centerX + x * scale; }
+            function toCanvasY(y) { return centerY - y * scale; }
+
+            const duration = 3000;
+            const startTime = Date.now();
+            isAnimatingQuadratic = true;
+
+            document.getElementById('animationStatusQuadratic').textContent = '🔄 Observa cómo la parábola se refleja sobre y = x...';
+
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const easeProgress = progress < 0.5 
+                    ? 2 * progress * progress 
+                    : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+
+                // Grid
+                ctx.strokeStyle = '#e0e0e0';
+                ctx.lineWidth = 0.5;
+                for (let i = -5; i <= 5; i++) {
+                    if (i !== 0) {
+                        ctx.beginPath();
+                        ctx.moveTo(toCanvasX(i), 0);
+                        ctx.lineTo(toCanvasX(i), height);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(0, toCanvasY(i));
+                        ctx.lineTo(width, toCanvasY(i));
+                        ctx.stroke();
+                    }
+                }
+
+                // Ejes
+                ctx.strokeStyle = '#666';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, centerY);
+                ctx.lineTo(width, centerY);
+                ctx.moveTo(centerX, 0);
+                ctx.lineTo(centerX, height);
+                ctx.stroke();
+
+                // y = x
+                ctx.strokeStyle = '#00b894';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([8, 4]);
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(-5), toCanvasY(-5));
+                ctx.lineTo(toCanvasX(5), toCanvasY(5));
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // f⁻¹(x) apareciendo
+                ctx.strokeStyle = '#ff6b35';
+                ctx.lineWidth = 3;
+                ctx.globalAlpha = 0.3 + 0.7 * easeProgress;
+                ctx.beginPath();
+                let firstPoint = true;
+                for (let x = -1; x <= 5; x += 0.05) {
+                    const y = 2 + Math.sqrt(x + 1);
+                    if (y > 5) continue;
+                    
+                    if (firstPoint) {
+                        ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                        firstPoint = false;
+                    } else {
+                        ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                    }
+                }
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+
+                // f(x) transformándose
+                ctx.strokeStyle = '#1e3c72';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                firstPoint = true;
+                for (let x = 2; x <= 5; x += 0.05) {
+                    const y = Math.pow(x - 2, 2) - 1;
+                    if (y > 5) continue;
+                    
+                    const reflectedX = x + (y - x) * easeProgress;
+                    const reflectedY = y + (x - y) * easeProgress;
+                    
+                    if (firstPoint) {
+                        ctx.moveTo(toCanvasX(reflectedX), toCanvasY(reflectedY));
+                        firstPoint = false;
+                    } else {
+                        ctx.lineTo(toCanvasX(reflectedX), toCanvasY(reflectedY));
+                    }
+                }
+                ctx.stroke();
+
+                if (progress < 1) {
+                    animationFrameQuadratic = requestAnimationFrame(animate);
+                } else {
+                    isAnimatingQuadratic = false;
+                    document.getElementById('animationStatusQuadratic').innerHTML = '✅ ¡Observa! La parábola restringida y su inversa son simétricas respecto a y = x<br><span style="font-size: 0.9em;">La restricción de dominio permite que exista la función inversa</span>';
+                }
+            }
+
+            animate();
+        }
+
+        function resetQuadraticGraph() {
+            if (animationFrameQuadratic) {
+                cancelAnimationFrame(animationFrameQuadratic);
+                animationFrameQuadratic = null;
+            }
+            isAnimatingQuadratic = false;
+            document.getElementById('animationStatusQuadratic').textContent = '';
+            drawQuadraticGraph();
+        }
+
+        // Verificar respuesta de inversa lineal
+        function verificarInversa() {
+            const respuesta = document.getElementById('respuestaInversa').value.trim().toLowerCase();
+            const respuestasCorrectas = ['(1/5)x + 2', '(1/5)x+2', 'x/5 + 2', 'x/5+2', '0.2x + 2', '0.2x+2'];
+            
+            const esCorrecta = respuestasCorrectas.some(r => respuesta === r);
+            
+            if (esCorrecta) {
+                document.getElementById('feedbackInversa').innerHTML = 
+                    `<div class="feedback correct">
+                        <p><strong>¡Excelente! ✓</strong></p>
+                        <p style="margin-top: 8px;">La inversa de f(x) = 5x - 10 es efectivamente f⁻¹(x) = <span class="fraction"><span class="numerator">1</span><span class="denominator">5</span></span>x + 2</p>
+                        <p style="margin-top: 8px; font-size: 0.9em;">Proceso: y = 5x - 10 → x = 5y - 10 → x + 10 = 5y → y = <span class="fraction"><span class="numerator">x+10</span><span class="denominator">5</span></span> = <span class="fraction"><span class="numerator">1</span><span class="denominator">5</span></span>x + 2</p>
+                    </div>`;
+            } else {
+                document.getElementById('feedbackInversa').innerHTML = 
+                    `<div class="feedback incorrect">
+                        <p><strong>Intenta nuevamente ✗</strong></p>
+                        <p style="margin-top: 8px;">Pista: Intercambia x y y en la ecuación y = 5x - 10, luego despeja y.</p>
+                        <p style="margin-top: 8px;">¿Qué obtienes cuando sumas 10 a ambos lados y divides entre 5?</p>
+                    </div>`;
+            }
+            document.getElementById('feedbackInversa').classList.remove('hidden');
+        }
+
+        // Sistema de quiz para opciones múltiples
+        let selectedOptions = [];
+        
+        function selectQuiz(element, isCorrect) {
+            element.dataset.correct = isCorrect;
+            
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                const index = selectedOptions.indexOf(element);
+                if (index > -1) selectedOptions.splice(index, 1);
+            } else {
+                element.classList.add('selected');
+                selectedOptions.push(element);
+            }
+        }
+
+        function checkActivity1() {
+            let allCorrect = true;
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => {
+                const isCorrect = opt.dataset.correct === 'true';
+                const isSelected = opt.classList.contains('selected');
+                
+                if (isCorrect && isSelected) {
+                    opt.classList.add('correct');
+                    opt.classList.remove('incorrect', 'selected');
+                } else if (!isCorrect && isSelected) {
+                    opt.classList.add('incorrect');
+                    opt.classList.remove('correct', 'selected');
+                    allCorrect = false;
+                } else if (isCorrect && !isSelected) {
+                    allCorrect = false;
+                }
+            });
+            
+            if (allCorrect && selectedOptions.length === 2) {
+                document.getElementById('feedbackAct1').innerHTML = 
+                    `<div class="feedback correct">
+                        <p><strong>¡Perfecto! ✓</strong></p>
+                        <p style="margin-top: 8px;">Las funciones lineales (A y C) son uno a uno, por lo tanto tienen inversa en todos los reales.</p>
+                    </div>`;
+            } else {
+                document.getElementById('feedbackAct1').innerHTML = 
+                    `<div class="feedback incorrect">
+                        <p><strong>Revisa tu respuesta</strong></p>
+                        <p style="margin-top: 8px;">Recuerda: una función lineal f(x) = mx + b (con m ≠ 0) siempre es uno a uno. Las funciones cuadráticas y valor absoluto no lo son.</p>
+                    </div>`;
+            }
+            document.getElementById('feedbackAct1').classList.remove('hidden');
+        }
+
+        // Verificar emparejamiento
+        function checkMatching() {
+            const answer1 = document.getElementById('match1').value.toUpperCase();
+            const answer2 = document.getElementById('match2').value.toUpperCase();
+            const answer3 = document.getElementById('match3').value.toUpperCase();
+            
+            const correct = (answer1 === 'C' && answer2 === 'B' && answer3 === 'A');
+            
+            if (correct) {
+                document.getElementById('feedbackMatch').innerHTML = 
+                    `<div class="feedback correct">
+                        <p><strong>¡Excelente! ✓</strong></p>
+                        <p style="margin-top: 8px;">Todas las relaciones son correctas:</p>
+                        <p>• f(x) = 2x + 4 ↔ f⁻¹(x) = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span>x - 2</p>
+                        <p>• f(x) = -x + 5 ↔ f⁻¹(x) = -x + 5 (es su propia inversa)</p>
+                        <p>• f(x) = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span>x - 3 ↔ f⁻¹(x) = 2x + 6</p>
+                    </div>`;
+            } else {
+                document.getElementById('feedbackMatch').innerHTML = 
+                    `<div class="feedback incorrect">
+                        <p><strong>Revisa tus respuestas</strong></p>
+                        <p style="margin-top: 8px;">Pista: Calcula la inversa de cada función usando el método algebraico y compara con las opciones.</p>
+                    </div>`;
+            }
+            document.getElementById('feedbackMatch').classList.remove('hidden');
+        }
+
+        // Verificar problema del cilindro
+        function checkCilindro() {
+            const respuesta = parseFloat(document.getElementById('cilindroProblema').value);
+            const correcto = Math.sqrt(750 / (Math.PI * 15));
+            
+            if (Math.abs(respuesta - correcto) < 0.05) {
+                document.getElementById('feedbackCilindro').innerHTML = 
+                    `<div class="feedback correct">
+                        <p><strong>¡Correcto! ✓</strong></p>
+                        <p style="margin-top: 8px;">El radio debe ser aproximadamente ${correcto.toFixed(2)} cm.</p>
+                        <p style="margin-top: 8px; font-size: 0.9em;">Usando r = √(V/(πh)) = √(750/(π·15)) ≈ ${correcto.toFixed(2)} cm</p>
+                    </div>`;
+            } else {
+                document.getElementById('feedbackCilindro').innerHTML = 
+                    `<div class="feedback incorrect">
+                        <p><strong>Revisa tu cálculo</strong></p>
+                        <p style="margin-top: 8px;">Recuerda usar la fórmula: r = √(V/(πh))</p>
+                        <p>Con V = 750 cm³ y h = 15 cm</p>
+                    </div>`;
+            }
+            document.getElementById('feedbackCilindro').classList.remove('hidden');
+        }
+
+        // Actividad 7: Inversa de cuadráticas
+        let selectedQuizInversaQuad = null;
+        let selectedQuizDominioQuad = null;
+
+        function selectQuizInversaQuad(element, isCorrect) {
+            if (selectedQuizInversaQuad) {
+                selectedQuizInversaQuad.classList.remove('selected', 'correct', 'incorrect');
+            }
+            element.classList.add('selected');
+            element.dataset.correct = isCorrect;
+            selectedQuizInversaQuad = element;
+        }
+
+        function selectQuizDominioQuad(element, isCorrect) {
+            if (selectedQuizDominioQuad) {
+                selectedQuizDominioQuad.classList.remove('selected', 'correct', 'incorrect');
+            }
+            element.classList.add('selected');
+            element.dataset.correct = isCorrect;
+            selectedQuizDominioQuad = element;
+        }
+
+        function checkQuadraticInverse() {
+            if (!selectedQuizInversaQuad || !selectedQuizDominioQuad) {
+                document.getElementById('feedbackQuadInverse').innerHTML = 
+                    `<div class="feedback incorrect">Por favor responde ambas preguntas.</div>`;
+                document.getElementById('feedbackQuadInverse').classList.remove('hidden');
+                return;
+            }
+
+            const inversaCorrecta = selectedQuizInversaQuad.dataset.correct === 'true';
+            const dominioCorrect = selectedQuizDominioQuad.dataset.correct === 'true';
+
+            if (inversaCorrecta) {
+                selectedQuizInversaQuad.classList.add('correct');
+                selectedQuizInversaQuad.classList.remove('selected');
+            } else {
+                selectedQuizInversaQuad.classList.add('incorrect');
+                selectedQuizInversaQuad.classList.remove('selected');
+            }
+
+            if (dominioCorrect) {
+                selectedQuizDominioQuad.classList.add('correct');
+                selectedQuizDominioQuad.classList.remove('selected');
+            } else {
+                selectedQuizDominioQuad.classList.add('incorrect');
+                selectedQuizDominioQuad.classList.remove('selected');
+            }
+
+            if (inversaCorrecta && dominioCorrect) {
+                document.getElementById('feedbackQuadInverse').innerHTML = 
+                    `<div class="feedback correct">
+                        <p><strong>¡Excelente! ✓</strong></p>
+                        <p style="margin-top: 10px;"><strong>Explicación:</strong></p>
+                        <p style="margin-top: 8px;">• De f(x) = (x + 3)² - 1 con dominio [-3, +∞[, intercambiamos:</p>
+                        <p style="margin-left: 15px;">x = (y + 3)² - 1</p>
+                        <p style="margin-left: 15px;">x + 1 = (y + 3)²</p>
+                        <p style="margin-left: 15px;">√(x + 1) = y + 3 (raíz positiva porque y ≥ -3)</p>
+                        <p style="margin-left: 15px;">y = -3 + √(x + 1)</p>
+                        <p style="margin-top: 8px;">• El dominio de f⁻¹ es igual al ámbito de f: [-1, +∞[</p>
+                    </div>`;
+            } else {
+                let feedback = '<div class="feedback incorrect"><p><strong>Revisa tus respuestas</strong></p>';
+                if (!inversaCorrecta) {
+                    feedback += '<p style="margin-top: 8px;">• La función inversa debe usar el signo + en la raíz porque el dominio [-3, +∞[ está a la derecha del eje de simetría.</p>';
+                }
+                if (!dominioCorrect) {
+                    feedback += '<p style="margin-top: 8px;">• Recuerda: Dominio de f⁻¹ = Ámbito de f</p>';
+                }
+                feedback += '</div>';
+                document.getElementById('feedbackQuadInverse').innerHTML = feedback;
+            }
+            document.getElementById('feedbackQuadInverse').classList.remove('hidden');
+        }
+
+        // Actividad 8: Análisis de g(x)
+        let selectedQuizG = null;
+
+        function selectQuizG(element, isCorrect) {
+            if (selectedQuizG) {
+                selectedQuizG.classList.remove('selected', 'correct', 'incorrect');
+            }
+            element.classList.add('selected');
+            element.dataset.correct = isCorrect;
+            selectedQuizG = element;
+        }
+
+        function checkGInverse() {
+            if (!selectedQuizG) {
+                document.getElementById('feedbackGInverse').innerHTML = 
+                    `<div class="feedback incorrect">Por favor selecciona una opción.</div>`;
+                document.getElementById('feedbackGInverse').classList.remove('hidden');
+                return;
+            }
+
+            const isCorrect = selectedQuizG.dataset.correct === 'true';
+
+            if (isCorrect) {
+                selectedQuizG.classList.add('correct');
+                selectedQuizG.classList.remove('selected');
+                document.getElementById('feedbackGInverse').innerHTML = 
+                    `<div class="feedback correct">
+                        <p><strong>¡Correcto! ✓</strong></p>
+                        <p style="margin-top: 10px;"><strong>Proceso:</strong></p>
+                        <p style="margin-top: 8px;">1. Forma canónica: g(x) = (x - 2)² - 1</p>
+                        <p>2. Eje de simetría: x = 2</p>
+                        <p>3. Vértice: (2, -1)</p>
+                        <p>4. Con dominio [2, +∞[, usamos raíz positiva:</p>
+                        <p style="margin-left: 15px;">x = (y - 2)² - 1</p>
+                        <p style="margin-left: 15px;">x + 1 = (y - 2)²</p>
+                        <p style="margin-left: 15px;">√(x + 1) = y - 2</p>
+                        <p style="margin-left: 15px;">y = 2 + √(x + 1)</p>
+                        <p style="margin-top: 8px; font-weight: bold;">Por lo tanto: g⁻¹(x) = 2 + √(x + 1)</p>
+                    </div>`;
+            } else {
+                selectedQuizG.classList.add('incorrect');
+                selectedQuizG.classList.remove('selected');
+                document.getElementById('feedbackGInverse').innerHTML = 
+                    `<div class="feedback incorrect">
+                        <p><strong>Intenta de nuevo</strong></p>
+                        <p style="margin-top: 8px;"><strong>Pista:</strong></p>
+                        <p style="margin-top: 8px;">• Primero encuentra h = -b/(2a) = -(-4)/(2·1) = 2</p>
+                        <p>• Luego k = g(2) = 4 - 8 + 3 = -1</p>
+                        <p>• Forma canónica: g(x) = (x - 2)² - 1</p>
+                        <p>• Con dominio [2, +∞[, usa raíz positiva</p>
+                    </div>`;
+            }
+            document.getElementById('feedbackGInverse').classList.remove('hidden');
+        }
+
+        // Variables para quiz de selección múltiple
+        let selectedMultipleOptions = [];
+        
+        function selectQuizMultiple(element, isCorrect) {
+            element.dataset.correct = isCorrect;
+            
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                const index = selectedMultipleOptions.indexOf(element);
+                if (index > -1) selectedMultipleOptions.splice(index, 1);
+            } else {
+                element.classList.add('selected');
+                selectedMultipleOptions.push(element);
+            }
+        }
+
+        function checkIntervalosMultiple() {
+            const options = document.querySelectorAll('#quizIntervalos .quiz-option, [onclick*="selectQuizMultiple"] .quiz-option');
+            let allCorrect = true;
+            let feedback = '';
+            
+            // Buscar todas las opciones de este quiz específico
+            const quizOptions = [];
+            document.querySelectorAll('[onclick*="selectQuizMultiple"]').forEach(opt => {
+                if (opt.classList.contains('quiz-option')) {
+                    quizOptions.push(opt);
+                }
+            });
+            
+            quizOptions.forEach(opt => {
+                const isCorrect = opt.dataset.correct === 'true';
+                const isSelected = opt.classList.contains('selected');
+                
+                opt.classList.remove('selected');
+                
+                if (isCorrect && isSelected) {
+                    opt.classList.add('correct');
+                } else if (!isCorrect && isSelected) {
+                    opt.classList.add('incorrect');
+                    allCorrect = false;
+                } else if (isCorrect && !isSelected) {
+                    allCorrect = false;
+                }
+            });
+            
+            if (allCorrect && selectedMultipleOptions.length >= 2) {
+                feedback = `<div class="feedback correct">
+                    <p><strong>¡Excelente! ✓</strong></p>
+                    <p style="margin-top: 8px;">Has identificado correctamente los intervalos donde f(x) = x² - 4 tiene inversa.</p>
+                    <p style="margin-top: 12px;"><strong>Explicación:</strong></p>
+                    <p style="margin-top: 8px;">• El eje de simetría está en x = 0</p>
+                    <p>• A la derecha del eje (x ≥ 0): la función es creciente y uno a uno ✓</p>
+                    <p>• A la izquierda del eje (x ≤ 0): la función es decreciente y uno a uno ✓</p>
+                    <p>• Cualquier intervalo que esté completamente a un lado del eje de simetría funcionará</p>
+                    <p style="margin-top: 8px;">• [-2, 2] NO funciona porque cruza el eje de simetría</p>
+                </div>`;
+            } else {
+                feedback = `<div class="feedback incorrect">
+                    <p><strong>Revisa tus respuestas</strong></p>
+                    <p style="margin-top: 8px;"><strong>Pista:</strong> El eje de simetría divide la parábola en dos partes.</p>
+                    <p style="margin-top: 8px;">• La función tiene inversa en cualquier intervalo que esté completamente a un lado del eje de simetría (x = 0)</p>
+                    <p>• Si el intervalo cruza el eje de simetría, la función NO es uno a uno en ese intervalo</p>
+                    <p style="margin-top: 8px;">Intenta seleccionar todos los intervalos donde la función no repite valores.</p>
+                </div>`;
+            }
+            
+            document.getElementById('feedbackIntervalosMultiple').innerHTML = feedback;
+            document.getElementById('feedbackIntervalosMultiple').classList.remove('hidden');
+            selectedMultipleOptions = [];
+        }
+
+        // Variables para quiz de condiciones
+        let selectedSingleQuiz2 = null;
+        
+        function selectSingleQuiz2(element, isCorrect) {
+            if (selectedSingleQuiz2) {
+                selectedSingleQuiz2.classList.remove('selected', 'correct', 'incorrect');
+            }
+            element.classList.add('selected');
+            element.dataset.correct = isCorrect;
+            selectedSingleQuiz2 = element;
+        }
+
+        function checkConditions() {
+            if (!selectedSingleQuiz2) {
+                document.getElementById('feedbackConditions').innerHTML = 
+                    `<div class="feedback incorrect">Por favor selecciona una opción.</div>`;
+                document.getElementById('feedbackConditions').classList.remove('hidden');
+                return;
+            }
+            
+            const isCorrect = selectedSingleQuiz2.dataset.correct === 'true';
+            
+            if (isCorrect) {
+                selectedSingleQuiz2.classList.add('correct');
+                selectedSingleQuiz2.classList.remove('selected');
+                document.getElementById('feedbackConditions').innerHTML = 
+                    `<div class="feedback correct">
+                        <p><strong>¡Correcto! ✓</strong></p>
+                        <p style="margin-top: 8px;">Una función tiene inversa si y solo si es uno a uno (inyectiva), es decir, cada elemento de llegada proviene de un único elemento de partida.</p>
+                    </div>`;
+            } else {
+                selectedSingleQuiz2.classList.add('incorrect');
+                selectedSingleQuiz2.classList.remove('selected');
+                document.getElementById('feedbackConditions').innerHTML = 
+                    `<div class="feedback incorrect">
+                        <p><strong>Intenta de nuevo</strong></p>
+                        <p style="margin-top: 8px;">Recuerda: la condición fundamental es que la función sea uno a uno (inyectiva).</p>
+                    </div>`;
+            }
+            document.getElementById('feedbackConditions').classList.remove('hidden');
+        }
+
+        // Variables para quiz de gráficas
+        let selectedSingleQuizGraph = null;
+        
+        function selectSingleQuizGraph(element, isCorrect) {
+            if (selectedSingleQuizGraph) {
+                selectedSingleQuizGraph.classList.remove('selected', 'correct', 'incorrect');
+            }
+            element.classList.add('selected');
+            element.dataset.correct = isCorrect;
+            selectedSingleQuizGraph = element;
+        }
+
+        function checkGraphPair() {
+            if (!selectedSingleQuizGraph) {
+                document.getElementById('feedbackGraphPair').innerHTML = 
+                    `<div class="feedback incorrect">Por favor selecciona una opción.</div>`;
+                document.getElementById('feedbackGraphPair').classList.remove('hidden');
+                return;
+            }
+            
+            const isCorrect = selectedSingleQuizGraph.dataset.correct === 'true';
+            
+            if (isCorrect) {
+                selectedSingleQuizGraph.classList.add('correct');
+                selectedSingleQuizGraph.classList.remove('selected');
+                document.getElementById('feedbackGraphPair').innerHTML = 
+                    `<div class="feedback correct">
+                        <p><strong>¡Excelente! ✓</strong></p>
+                        <p style="margin-top: 8px;">Observa cómo las coordenadas se intercambian: (0,3)→(3,0), (1,5)→(5,1), (2,7)→(7,2). Esto confirma que son función inversa una de la otra.</p>
+                    </div>`;
+            } else {
+                selectedSingleQuizGraph.classList.add('incorrect');
+                selectedSingleQuizGraph.classList.remove('selected');
+                document.getElementById('feedbackGraphPair').innerHTML = 
+                    `<div class="feedback incorrect">
+                        <p><strong>Revisa las coordenadas</strong></p>
+                        <p style="margin-top: 8px;">Compara los puntos: si (a,b) está en la primera función, ¿está (b,a) en la segunda?</p>
+                    </div>`;
+            }
+            document.getElementById('feedbackGraphPair').classList.remove('hidden');
+        }
+
+        // Verificar cálculos con funciones inversas
+        function checkCalculations() {
+            const imagen = parseFloat(document.getElementById('imagen1').value);
+            const preimagen = parseFloat(document.getElementById('preimagen1').value);
+            const dominio = document.getElementById('dominio1').value.trim();
+            const ambito = document.getElementById('ambito1').value.trim();
+            
+            let feedback = '';
+            let allCorrect = true;
+            
+            // Verificar imagen: f⁻¹(12) = (12-6)/3 = 2
+            if (imagen === 2) {
+                feedback += '<p>✓ a) Correcto: f⁻¹(12) = 2</p>';
+            } else {
+                feedback += '<p>✗ a) Incorrecto. Calcula: f⁻¹(12) = (12-6)/3 = ?</p>';
+                allCorrect = false;
+            }
+            
+            // Verificar preimagen: Si f⁻¹(x) = 9, entonces (x-6)/3 = 9, x = 33
+            if (preimagen === 33) {
+                feedback += '<p>✓ b) Correcto: La preimagen es 33</p>';
+            } else {
+                feedback += '<p>✗ b) Incorrecto. Si f⁻¹(x) = 9, resuelve: (x-6)/3 = 9</p>';
+                allCorrect = false;
+            }
+            
+            // Verificar dominio y ámbito
+            const dominioValido = dominio === 'ℝ' || dominio === 'R' || dominio.toLowerCase() === 'reales';
+            const ambitoValido = ambito === 'ℝ' || ambito === 'R' || ambito.toLowerCase() === 'reales';
+            
+            if (dominioValido && ambitoValido) {
+                feedback += '<p>✓ c) Correcto: El dominio y ámbito de f⁻¹ son ℝ (se intercambian con f)</p>';
+            } else {
+                feedback += '<p>✗ c) Revisa: El dominio de f⁻¹ es el ámbito de f, y viceversa</p>';
+                allCorrect = false;
+            }
+            
+            const cssClass = allCorrect ? 'correct' : 'incorrect';
+            document.getElementById('feedbackCalculations').innerHTML = 
+                `<div class="feedback ${cssClass}">
+                    <p><strong>${allCorrect ? '¡Excelente! ✓' : 'Revisa tus respuestas'}</strong></p>
+                    <div style="margin-top: 10px;">${feedback}</div>
+                </div>`;
+            document.getElementById('feedbackCalculations').classList.remove('hidden');
+        }
+
+        // Verificar determinación algebraica y gráfica
+        function checkAlgebraicGraphic() {
+            const algebra = document.getElementById('inversaAlgebra').value.trim().toLowerCase();
+            const p1x = parseFloat(document.getElementById('punto1x').value);
+            const p1y = parseFloat(document.getElementById('punto1y').value);
+            const p2x = parseFloat(document.getElementById('punto2x').value);
+            const p2y = parseFloat(document.getElementById('punto2y').value);
+            
+            let feedback = '';
+            let allCorrect = true;
+            
+            // Verificar forma algebraica: f⁻¹(x) = (x+4)/2 = (1/2)x + 2
+            const respuestasCorrectas = ['(1/2)x + 2', '(1/2)x+2', 'x/2 + 2', 'x/2+2', '0.5x + 2', '0.5x+2', '(x+4)/2', '(x+4)/2', 'x/2+2'];
+            
+            if (respuestasCorrectas.some(r => algebra === r)) {
+                feedback += '<p>✓ a) Correcto: f⁻¹(x) = (1/2)x + 2</p>';
+            } else {
+                feedback += '<p>✗ a) Incorrecto. De f(x) = 2x - 4, intercambia x e y: x = 2y - 4, luego despeja y</p>';
+                allCorrect = false;
+            }
+            
+            // Verificar puntos: (2,0) → (0,2) y (3,2) → (2,3)
+            const punto1Correcto = (p1x === 0 && p1y === 2) || (p1x === 2 && p1y === 3);
+            const punto2Correcto = (p2x === 2 && p2y === 3) || (p2x === 0 && p2y === 2);
+            const diferentes = !(p1x === p2x && p1y === p2y);
+            
+            if (punto1Correcto && punto2Correcto && diferentes) {
+                feedback += '<p>✓ b) Correcto: Los puntos son (0,2) y (2,3)</p>';
+            } else {
+                feedback += '<p>✗ b) Recuerda: si (a,b) está en f, entonces (b,a) está en f⁻¹</p>';
+                allCorrect = false;
+            }
+            
+            const cssClass = allCorrect ? 'correct' : 'incorrect';
+            document.getElementById('feedbackAlgGraph').innerHTML = 
+                `<div class="feedback ${cssClass}">
+                    <p><strong>${allCorrect ? '¡Perfecto! ✓' : 'Revisa tus respuestas'}</strong></p>
+                    <div style="margin-top: 10px;">${feedback}</div>
+                </div>`;
+            document.getElementById('feedbackAlgGraph').classList.remove('hidden');
+        }
+
+        // Inicializar gráfica cuando cargue la página
+        window.onload = function() {
+            drawGraph();
+            drawQuadraticGraph();
+        };
+    </script>
+</body>
+</html>
